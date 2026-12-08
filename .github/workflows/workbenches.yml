@@ -1,0 +1,83 @@
+name: GRAPH workbenches
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/workbenches.yml
+      - tools/stage-workbench.sh
+      - projects/rline/**
+      - projects/rplan/**
+permissions:
+  contents: read
+concurrency:
+  group: graph-pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        workbench: [rline, rplan]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@1.95.0
+        with:
+          targets: wasm32-unknown-unknown
+          components: rustfmt, clippy, rust-docs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Restore pinned WASM bindings
+        run: |
+          archive=wasm-bindgen-0.2.127-x86_64-unknown-linux-musl.tar.gz
+          curl --fail --location --retry 2 --max-time 60 "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.127/$archive" -o "$RUNNER_TEMP/$archive"
+          echo "61d4a7dc85acfa0d2354ccc0b8361928c7e52a746d17f28ebaa795ed3dc1614a  $RUNNER_TEMP/$archive" | sha256sum --check
+          mkdir "$RUNNER_TEMP/graph-bindgen"
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/graph-bindgen" --strip-components=1
+      - name: Validate and package workbench
+        run: bash tools/stage-workbench.sh "${{ matrix.workbench }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graph-${{ matrix.workbench }}
+          path: dist/graph/${{ matrix.workbench }}
+          if-no-files-found: error
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: graph-rline
+          path: site/rline
+      - uses: actions/download-artifact@v4
+        with:
+          name: graph-rplan
+          path: site/rplan
+      - name: Write the workbench index
+        run: |
+          cat > site/index.html <<'HTML'
+          <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>GRAPH workbenches</title><main><h1>GRAPH workbenches</h1>
+          <ul><li><a href="rline/">RLINE graph kernels</a></li><li><a href="rplan/">RPLAN district-plan inspector</a></li>
+          <li><a href="https://giodl73-repo.github.io/RCOUNT/">RCOUNT election-count verifier</a></li></ul></main>
+          HTML
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deployment
