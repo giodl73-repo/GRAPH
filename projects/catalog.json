@@ -21,7 +21,7 @@
       "label": "Election-count verification",
       "path": "projects/rcount",
       "source": "https://github.com/giodl73-repo/GRAPH/tree/main/projects/rcount",
-      "workbench": "https://giodl73-repo.github.io/RCOUNT/"
+      "workbench": "https://giodl73-repo.github.io/GRAPH/rcount/"
     }
   ]
 }

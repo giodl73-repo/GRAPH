@@ -21,3 +21,7 @@ hashes in its native foundation. It retains the other 809 protected entries.
 The shared native/browser version check and 279 native tests passed locally.
 GRAPH packaging takes the verified active tree, keeps the original RCOUNT
 commit as its parent, and records the owning GRAPH revision in the source commit.
+
+RCOUNT's GRAPH qualification passed native, WASM, browser and source replay
+checks. The old and new browser URLs produced matching report JSON for the same
+public sample. The catalog now points to the active GRAPH route.

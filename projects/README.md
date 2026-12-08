@@ -16,4 +16,4 @@ Each workspace preserves its own entry points, license, and evidence. Verify the
 | --- | --- | --- |
 | [RLINE](../projects/rline/) | Graph and optimization kernels | [Workbench](https://giodl73-repo.github.io/GRAPH/rline/) |
 | [RPLAN](../projects/rplan/) | District-plan packages | [Workbench](https://giodl73-repo.github.io/GRAPH/rplan/) |
-| [RCOUNT](../projects/rcount/) | Election-count verification | [Workbench](https://giodl73-repo.github.io/RCOUNT/) |
+| [RCOUNT](../projects/rcount/) | Election-count verification | [Workbench](https://giodl73-repo.github.io/GRAPH/rcount/) |
