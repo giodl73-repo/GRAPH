@@ -7,3 +7,5 @@
 | [RCOUNT](../projects/rcount/) | [17b69dfcc599](https://github.com/giodl73-repo/RCOUNT/commit/17b69dfcc59947a4eb6a1a9fc8a7bb43306025b9) |
 
 Each workspace preserves its own entry points, license, and evidence. Verify the project's original build, deployment, and downstream consumers before retiring the original repository.
+
+[Open the portfolio workbenches](https://giodl73-repo.github.io/NETWORK/?portfolio=graph) · [Project catalog data](catalog.json)

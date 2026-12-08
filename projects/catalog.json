@@ -1,0 +1,27 @@
+{
+  "schema": "portfolio.project-catalog.v1",
+  "portfolio": "graph",
+  "projects": [
+    {
+      "id": "RLINE",
+      "label": "Graph and optimization kernels",
+      "path": "projects/rline",
+      "source": "https://github.com/giodl73-repo/GRAPH/tree/main/projects/rline",
+      "workbench": "https://giodl73-repo.github.io/RLINE/"
+    },
+    {
+      "id": "RPLAN",
+      "label": "District-plan packages",
+      "path": "projects/rplan",
+      "source": "https://github.com/giodl73-repo/GRAPH/tree/main/projects/rplan",
+      "workbench": "https://giodl73-repo.github.io/RPLAN/"
+    },
+    {
+      "id": "RCOUNT",
+      "label": "Election-count verification",
+      "path": "projects/rcount",
+      "source": "https://github.com/giodl73-repo/GRAPH/tree/main/projects/rcount",
+      "workbench": "https://giodl73-repo.github.io/RCOUNT/"
+    }
+  ]
+}
