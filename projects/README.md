@@ -9,3 +9,11 @@
 Each workspace preserves its own entry points, license, and evidence. Verify the project's original build, deployment, and downstream consumers before retiring the original repository.
 
 [Open the portfolio workbenches](https://giodl73-repo.github.io/NETWORK/?portfolio=graph) · [Project catalog data](catalog.json)
+
+## Current project entry points
+
+| Project | Scope | Entry point |
+| --- | --- | --- |
+| [RLINE](../projects/rline/) | Graph and optimization kernels | [Workbench](https://giodl73-repo.github.io/RLINE/) |
+| [RPLAN](../projects/rplan/) | District-plan packages | [Workbench](https://giodl73-repo.github.io/RPLAN/) |
+| [RCOUNT](../projects/rcount/) | Election-count verification | [Workbench](https://giodl73-repo.github.io/RCOUNT/) |
