@@ -8,6 +8,7 @@ on:
       - tools/stage-workbench.sh
       - projects/rline/**
       - projects/rplan/**
+      - projects/rcount/**
 permissions:
   contents: read
 concurrency:
@@ -20,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        workbench: [rline, rplan]
+        workbench: [rline, rplan, rcount]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -68,13 +69,17 @@ jobs:
         with:
           name: graph-rplan
           path: site/rplan
+      - uses: actions/download-artifact@v4
+        with:
+          name: graph-rcount
+          path: site/rcount
       - name: Write the workbench index
         run: |
           cat > site/index.html <<'HTML'
           <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
           <title>GRAPH workbenches</title><main><h1>GRAPH workbenches</h1>
           <ul><li><a href="rline/">RLINE graph kernels</a></li><li><a href="rplan/">RPLAN district-plan inspector</a></li>
-          <li><a href="https://giodl73-repo.github.io/RCOUNT/">RCOUNT election-count verifier</a></li></ul></main>
+          <li><a href="rcount/">RCOUNT election-count verifier</a></li></ul></main>
           HTML
       - uses: actions/upload-pages-artifact@v3
         with:

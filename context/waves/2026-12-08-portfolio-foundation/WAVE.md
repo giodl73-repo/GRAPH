@@ -9,3 +9,15 @@ Establish one recognizable home for reusable graph, district-plan, and election-
 | 03 | Follow-up consumer compatibility | Check the affected project and its downstream consumers before changing public contracts |
 
 The [review panel](../../../.roles/ROLE.md) owns release and contract decisions. Keep crate APIs independently usable. Preserve pinned graph algorithms and election validation behavior.
+
+## Active workbench releases
+
+RLINE and RPLAN are built from their pinned source trees in GRAPH Pages. The
+archived and GRAPH-owned workbenches both loaded WASM, ran their default example,
+and exported matching JSON. Keep the historic links reachable.
+
+The RCOUNT release candidate records the GRAPH-pinned Cargo.toml and Cargo.lock
+hashes in its native foundation. It retains the other 809 protected entries.
+The shared native/browser version check and 279 native tests passed locally.
+GRAPH packaging takes the verified active tree, keeps the original RCOUNT
+commit as its parent, and records the owning GRAPH revision in the source commit.

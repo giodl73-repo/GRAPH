@@ -6,10 +6,24 @@ name="$1"
 case "$name" in
     rline) revision=5af80eb1972df68614a319556e2e30d215b29257 ;;
     rplan) revision=5522fb72fcb747272fdd26848d44a2e51c51e9d4 ;;
+    rcount) revision=17b69dfcc59947a4eb6a1a9fc8a7bb43306025b9 ;;
     *) echo "Unknown GRAPH workbench: $name" >&2; exit 1 ;;
 esac
 source_dir="${RUNNER_TEMP:?}/graph-$name-source"
-test "$(git -C "$root" rev-parse "HEAD:projects/$name")" = "$(git -C "$root" rev-parse "$revision^{tree}")"
+tree="$(git -C "$root" rev-parse "HEAD:projects/$name")"
+original_tree="$(git -C "$root" rev-parse "$revision^{tree}")"
+if [[ "$name" == rcount && "$tree" != "$original_tree" ]]; then
+    expected=$'Cargo.lock\nCargo.toml\ncontext/waves/2026-11-02-package-workbench/native-foundation.json'
+    test "$(git -C "$root" diff --name-only "$original_tree" "$tree")" = "$expected"
+    graph_revision="$(git -C "$root" rev-parse HEAD)"
+    date="$(git -C "$root" show -s --format=%cI "$graph_revision")"
+    revision="$(printf 'RCOUNT source from GRAPH revision %s\n' "$graph_revision" |
+        GIT_AUTHOR_NAME='GRAPH Pages' GIT_COMMITTER_NAME='GRAPH Pages' \
+        GIT_AUTHOR_EMAIL='graph-pages@example.invalid' GIT_COMMITTER_EMAIL='graph-pages@example.invalid' \
+        GIT_AUTHOR_DATE="$date" GIT_COMMITTER_DATE="$date" \
+        git -C "$root" commit-tree "$tree" -p "$revision")"
+fi
+test "$(git -C "$root" rev-parse "$revision^{tree}")" = "$tree"
 git -C "$root" worktree add --detach "$source_dir" "$revision"
 cd "$source_dir"
 export CARGO_TARGET_DIR="$RUNNER_TEMP/graph-$name-target"
@@ -51,6 +65,21 @@ case "$name" in
         python "$adapter/verify-source.py" --bindgen "$RUNNER_TEMP/graph-bindgen/wasm-bindgen"
         cargo test --workspace --locked
         site=target/plan-release/RPLAN
+        ;;
+    rcount)
+        adapter=browser/package-workbench
+        python scripts/check-native-foundation.py
+        python "$adapter/verify-shared-lock.py"
+        cargo fmt --manifest-path "$adapter/Cargo.toml" -- --check
+        cargo test --manifest-path "$adapter/Cargo.toml" --all-targets --locked
+        cargo clippy --manifest-path "$adapter/Cargo.toml" --all-targets --locked --no-deps -- -D warnings
+        python "$adapter/build-prototype.py" --bindgen "$RUNNER_TEMP/graph-bindgen/wasm-bindgen"
+        (cd "$adapter"; npm ci --ignore-scripts; npx playwright install --with-deps chromium; npm run test:pages)
+        python "$adapter/package-site.py"
+        python "$adapter/verify-release.py"
+        python "$adapter/verify-source.py" --bindgen "$RUNNER_TEMP/graph-bindgen/wasm-bindgen"
+        cargo test --workspace --locked
+        site=target/package-release/RCOUNT
         ;;
 esac
 mkdir -p "$root/dist/graph/$name"

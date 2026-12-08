@@ -7,14 +7,14 @@
       "label": "Graph and optimization kernels",
       "path": "projects/rline",
       "source": "https://github.com/giodl73-repo/GRAPH/tree/main/projects/rline",
-      "workbench": "https://giodl73-repo.github.io/RLINE/"
+      "workbench": "https://giodl73-repo.github.io/GRAPH/rline/"
     },
     {
       "id": "RPLAN",
       "label": "District-plan packages",
       "path": "projects/rplan",
       "source": "https://github.com/giodl73-repo/GRAPH/tree/main/projects/rplan",
-      "workbench": "https://giodl73-repo.github.io/RPLAN/"
+      "workbench": "https://giodl73-repo.github.io/GRAPH/rplan/"
     },
     {
       "id": "RCOUNT",
