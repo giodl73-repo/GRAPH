@@ -25,3 +25,12 @@ commit as its parent, and records the owning GRAPH revision in the source commit
 RCOUNT's GRAPH qualification passed native, WASM, browser and source replay
 checks. The old and new browser URLs produced matching report JSON for the same
 public sample. The catalog now points to the active GRAPH route.
+
+## Project membership contract
+
+On base 6c4acfda0217e57c1bdcabe81a9fb24bcd1cb61a, the host enabled CHARTER's structural catalog membership
+contract. Running the Rust CHARTER check verified all 3
+members, including project review ownership and acceptance record paths.
+Initial host-owned records link the project entry points and record the
+expected task and recovery checks. Runtime evidence and owner readiness
+remain governed by the project records.
