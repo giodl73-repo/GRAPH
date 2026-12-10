@@ -41,3 +41,11 @@ The pull request [membership workflow](../../../.github/workflows/project-member
 uses CHARTER a6d019694d8c7fced17c5fe73ae93d9f1f36cf58 and locked Cargo dependencies.
 The first hosted membership check passed. The [RLINE acceptance record](../../../projects/acceptance/rline.md)
 records the task and failure recovery replay, including the tested revision.
+
+## Reader entry points
+
+At base `97f4416e798cb18c4ebaae17ded67daff19baed9`, the root README links
+RLINE, RPLAN, and RCOUNT to their public examples. Loaded **Blocked edge**
+and ran **Inspect graph** in the public RLINE workbench. The native result
+rendered a dashed South–West edge and an isolated node. The screenshot
+records the browser output for that example.
