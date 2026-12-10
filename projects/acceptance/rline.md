@@ -5,9 +5,10 @@ and use the project review panel for verification and readiness decisions.
 
 | Requirement | Fixture and exact steps | Expected outcome | Observed outcome and evidence |
 |---|---|---|---|
-| One useful task | Run the default graph example in the GRAPH-owned workbench and export the result. | The example completes and provides a JSON result. | The active wave records old and new workbench JSON parity. Recovery replay remains pending. |
-| One failure and recovery | Introduce an invalid input and then reload the default example. | The invalid input yields a diagnostic and the restored example runs again. | Pending. |
+| One useful task | Run the default graph example in the GRAPH-owned workbench and export the result. | The example completes and provides a JSON result. | The public GRAPH workbench started and exported rline-graph-report.json. Distances were 0, 2, 5, 6, and null. |
+| One failure and recovery | Introduce an invalid input and then reload the default example. | The invalid input yields a diagnostic and the restored example runs again. | An out-of-range source emitted RLINE-WEB-SOURCE, hid the prior results, and disabled the report download. Restoring the sample reproduced the expected distances. |
 
-Tested revision: Pending.
-Reviewer and review date: Pending.
-Decision and open evidence: Initial membership record. Complete any pending replay before making a readiness claim.
+Tested revision: 5af80eb1972df68614a319556e2e30d215b29257, confirmed in the deployed RLINE provenance.
+Environment and tool versions: Live GRAPH workbench, Edge 158.0.4370.61. Sample and invalid source were synthetic.
+Reviewer and review date: Integrating agent, 2026-12-09.
+Decision and open evidence: The public sample and recovery replay passed. This evidence covers the named fixture and deployed revision.
