@@ -49,3 +49,13 @@ RLINE, RPLAN, and RCOUNT to their public examples. Loaded **Blocked edge**
 and ran **Inspect graph** in the public RLINE workbench. The native result
 rendered a dashed South–West edge and an isolated node. The screenshot
 records the browser output for that example.
+
+## CHARTER workbench acceptance pilot
+
+On GRAPH base `d8ea202`, the [integration contract](../../../PROJECT_INTEGRATION.md#workbench-acceptance)
+adds project fixture, failure recovery, exact output, and pinned consumer
+evidence. The [RCOUNT record](../../../projects/acceptance/rcount.md) retains
+the mobile consistency check, changed-source failure, exact download
+recovery, and the locked RPLAN consumer check. The deployed package's WASM
+and source archive hashes matched the published receipt. All three projects
+passed native CHARTER membership and launcher catalog parity.
