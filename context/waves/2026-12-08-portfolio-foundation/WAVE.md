@@ -59,3 +59,9 @@ the mobile consistency check, changed-source failure, exact download
 recovery, and the locked RPLAN consumer check. The deployed package's WASM
 and source archive hashes matched the published receipt. All three projects
 passed native CHARTER membership and launcher catalog parity.
+
+## Repository acceptance evidence
+
+The [GRAPH acceptance record](../../../ACCEPTANCE.md) anchors the mobile RCOUNT
+task and recovery to the unchanged deployed project tree at base `15c839b3`.
+The locked RPLAN consumer test passed again on that base.
