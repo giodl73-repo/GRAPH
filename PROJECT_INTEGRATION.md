@@ -17,3 +17,22 @@ For a cutover, pin the source tree, exercise the original project checks from th
 ## Shared operating rules
 
 Follow the [portfolio project-hosting standard](https://github.com/giodl73-repo/giodl73-repo/blob/main/docs/project-hosting-standard.md). Keep the [project index](projects/README.md), [catalog data](projects/catalog.json), and [review roles](.roles/ROLE.md) in sync. Record the validation command, source revision, result, and outstanding evidence for changed public contracts.
+
+## Workbench acceptance
+
+Apply [CHARTER's workbench contract](https://github.com/giodl73-repo/CHARTER/blob/main/contracts/workbenches.md)
+to GRAPH releases. Record the public route, pinned fixture, expected domain
+result, owning source revision, build receipt, commands, and observed evidence.
+
+- Open the launcher and standalone entry at mobile width. Use the keyboard
+  to run a project task once its runtime is ready.
+- Run a fixture with a known failure. Verify input changes clear stale
+  results, then restore the passing fixture and compare the download with
+  the current native output.
+- For a library boundary, exercise a pinned downstream consumer and record
+  the version and result. Keep domain and interpretation limits with the
+  project whose evidence is being inspected.
+
+Use [RCOUNT's acceptance record](projects/acceptance/rcount.md) as the GRAPH
+example. Apply equivalent fixture, recovery, and consumer checks to a CLI
+or library release using its owning entry point.
