@@ -37,3 +37,46 @@ test('local folder selection preserves package-relative files',async({page})=>{
   await ready(page);await page.locator('#folder').setInputFiles(path.resolve('../../docs/examples/rcount-golden-packages/summary-basic'));
   await expect(page.locator('#package-status')).toContainText('Local package:');await page.locator('#run').click();await expect(page.locator('#result-status')).toContainText('Package consistency: pass');
 });
+
+test('embedded readiness survives changed-source verification and recovery',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  const parent=new URL('/readiness-test',base);
+  await page.route(parent.href,route=>route.fulfill({
+    contentType:'text/html',
+    body:`<script>
+      window.states=[];
+      addEventListener('message',event=>{
+        if(event.origin===location.origin&&event.source===document.querySelector('iframe').contentWindow&&
+           event.data?.type==='portfolio.workbench.status.v1'&&event.data.project==='RCOUNT'){
+          window.states.push(event.data.state);
+        }
+      });
+    </script><iframe title="RCOUNT" src="${new URL(base).pathname}"></iframe>`
+  }));
+  const wasm='**/*.wasm';
+  await page.route(wasm,route=>route.fulfill({status:503,body:'unavailable'}));
+  await page.goto(parent.href);
+  const frame=page.frameLocator('iframe');
+  const states=()=>page.evaluate(()=>window.states);
+  await expect.poll(states).toEqual(['error']);
+  await page.unroute(wasm);
+  await frame.locator('#restart').press('Enter');
+  await expect.poll(states).toEqual(['error','ready']);
+  await expect(frame.locator('#save-report')).toBeDisabled();
+  const run=async name=>{
+    await frame.locator('#example').selectOption(name);
+    await frame.locator('#load-example').press('Enter');
+    await expect(frame.locator('#save-report')).toBeDisabled();
+    await frame.locator('#run:enabled').press('Enter');
+    await expect(frame.locator('#save-report')).toBeEnabled();
+    const pending=page.waitForEvent('download');
+    await frame.locator('#save-report').press('Enter');
+    return fs.readFile(await(await pending).path(),'utf8');
+  };
+  const report=await run('summary-basic');
+  expect(JSON.parse(report).verification.status).toBe('pass');
+  await run('tampered-source');
+  await expect(frame.locator('#checks')).toContainText('source hash mismatch');
+  expect(await run('summary-basic')).toBe(report);
+  expect(await states()).toEqual(['error','ready']);
+});

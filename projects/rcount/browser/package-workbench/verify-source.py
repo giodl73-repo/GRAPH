@@ -37,8 +37,8 @@ with tempfile.TemporaryDirectory(prefix='rcount delivered source ') as tmp:
     npm='npm.cmd' if os.name=='nt' else 'npm';run([npm,'ci','--ignore-scripts'],cwd=companion,log='source-npm.log')
     browser=run(['node','node_modules/@playwright/test/cli.js','test','workbench.spec.js','--reporter=json'],cwd=companion,log='source-browser.log')
     browser=json.loads(browser);stats=browser['stats']
-    assert stats['expected']==17 and not any(stats.get(k,0) for k in ['unexpected','flaky','skipped']),stats
+    assert stats['expected']==18 and not any(stats.get(k,0) for k in ['unexpected','flaky','skipped']),stats
     (C/'source-replay.json').write_text(json.dumps(dict(commit=record['commit'],source_files=len(record['files']),
-        root_native_tests=279,adapter_tests=12,original_cli_controls=84,complete_native_wasm_reports=57,browser_checks=17,
+        root_native_tests=279,adapter_tests=12,original_cli_controls=84,complete_native_wasm_reports=57,browser_checks=stats['expected'],
         cargo_profile='rcount-replay',temporary_root_outside_git=str(root),binary_identity_claim=False,
         input_byte_identity_claim=False,scope='Exact committed source bytes; full output parity. Windows checkout line endings can differ from canonical delivered Git text, while raw source evidence stays exact.'),indent=2)+'\n',encoding='utf-8',newline='\n')
