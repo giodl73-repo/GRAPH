@@ -13,7 +13,7 @@ source_dir="${RUNNER_TEMP:?}/graph-$name-source"
 tree="$(git -C "$root" rev-parse "HEAD:projects/$name")"
 original_tree="$(git -C "$root" rev-parse "$revision^{tree}")"
 if [[ "$name" == rcount && "$tree" != "$original_tree" ]]; then
-    expected=$'Cargo.lock\nCargo.toml\ncontext/waves/2026-11-02-package-workbench/native-foundation.json'
+    expected=$'Cargo.lock\nCargo.toml\nbrowser/package-workbench/tests/workbench.spec.js\nbrowser/package-workbench/verify-source.py\nbrowser/package-workbench/web/app.js\nbrowser/package-workbench/web/worker.js\ncontext/waves/2026-11-02-package-workbench/native-foundation.json'
     test "$(git -C "$root" diff --name-only "$original_tree" "$tree")" = "$expected"
     graph_revision="$(git -C "$root" rev-parse HEAD)"
     date="$(git -C "$root" show -s --format=%cI "$graph_revision")"

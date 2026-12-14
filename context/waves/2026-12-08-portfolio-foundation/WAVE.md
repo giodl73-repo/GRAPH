@@ -65,3 +65,12 @@ passed native CHARTER membership and launcher catalog parity.
 The [GRAPH acceptance record](../../../ACCEPTANCE.md) anchors the mobile RCOUNT
 task and recovery to the unchanged deployed project tree at base `15c839b3`.
 The locked RPLAN consumer test passed again on that base.
+
+## RCOUNT launcher readiness
+
+RCOUNT runs a fixed incomplete synthetic package through the Rust verifier.
+The expected native failure and unavailable replay confirm that the engine
+can return a diagnostic before it signals readiness. Reader-selected package
+consistency remains in the workbench. The embedded browser test forces startup
+failure and retry, verifies a changed-source finding, and checks that restoring
+the consistent sample restores the exact report.

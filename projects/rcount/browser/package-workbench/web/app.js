@@ -1,5 +1,11 @@
 const $=id=>document.getElementById(id);
 let worker,ready=false,busy=false,job=0,selection=0,timer,request=null,reportRaw='',verificationRaw='',replayRaw='';
+let launcherState;
+function reportLauncherState(state){
+  if(window.parent===window||launcherState===state)return;
+  launcherState=state;
+  window.parent.postMessage({type:'portfolio.workbench.status.v1',project:'RCOUNT',state},location.origin);
+}
 function update(){ $('run').disabled=!ready||busy||!request;$('cancel').disabled=!busy;
   $('save-bundle').disabled=!request;$('original-file').disabled=!request;$('save-original').disabled=!request;
   $('save-report').disabled=!reportRaw;$('save-verification').disabled=!verificationRaw;$('save-replay').disabled=!replayRaw; }
@@ -7,12 +13,14 @@ function clearReport(message='Package changed. Verify and replay to refresh find
   reportRaw=verificationRaw=replayRaw='';$('summary').replaceChildren();$('checks').replaceChildren();$('replays').replaceChildren();$('raw').textContent='No report yet.';$('result-status').textContent=message;update();
 }
 function stopWork(message){job++;clearTimeout(timer);busy=false;ready=false;worker?.terminate();$('engine-status').textContent=message;update();}
-function fail(message){stopWork('Rust engine unavailable. Restart to retry.');$('result-status').textContent=message;}
-function restart(){stopWork('Loading Rust engine…');const current=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});worker=current;
+function fail(message){stopWork('Rust engine unavailable. Restart to retry.');clearReport(message);reportLauncherState('error');}
+function restart(){stopWork('Loading Rust engine…');let current;
+  try{current=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});}catch{fail('The Rust worker could not start.');return;}
+  worker=current;
   timer=setTimeout(()=>{if(worker===current)fail('Engine startup timed out. Source and download links remain available.');},15000);
   current.onerror=()=>{if(worker===current)fail('The Rust worker could not run. Restart the engine or use the native CLI.');};
   current.onmessage=({data})=>{if(worker!==current)return;
-    if(data.type==='ready'){clearTimeout(timer);ready=true;$('engine-status').textContent='Rust engine ready · work stays in your browser';update();return;}
+    if(data.type==='ready'){clearTimeout(timer);ready=true;$('engine-status').textContent='Rust engine ready · work stays in your browser';update();reportLauncherState('ready');return;}
     if(data.type==='failed'){fail(data.message||'Rust worker failed.');return;}
     if(data.type==='result'&&data.id===job){clearTimeout(timer);busy=false;render(data.report);update();}
   };
