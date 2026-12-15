@@ -27,3 +27,25 @@ Reviewer and review date: Automated portfolio check, 2026-12-13.
 Decision and open evidence: The synthetic workflow verifies consistency
 over supplied inputs. Source authenticity and election certification remain
 outside the workbench's published scope.
+
+## BISECT consumer replay
+
+On GRAPH revision `b3a219aa2dc70d6b0d3b1eee4e89dd4107896401` and
+[BISECT revision `933ab862`](https://github.com/giodl73-repo/BISECT/commit/933ab862676e1427f69d6bf4603d49878ecb3475),
+run the existing CLI from each workspace root, using the same absolute
+[GRAPH fixture path](../rcount/docs/examples/rcount-golden-packages/) in both:
+
+    cargo run --quiet --locked -p rcount-cli -- verify <fixture-path> --format json
+
+For `summary-basic` both CLIs exited 0. They passed jurisdiction contest
+reconciliation and source hash verification. The package and manifest hashes
+both read `sha256:2e8876b13333c5e2b11e1febe81850d9f310452c9b619132901a12c2a493f0e6`.
+For `tampered-source` both CLIs exited 1. Their raw
+`rcount-audit-transcript-v1` output matched byte for byte for each fixture.
+
+The standalone workbench and [NETWORK launcher](https://giodl73-repo.github.io/NETWORK/?portfolio=graph&project=RCOUNT)
+returned the same parsed transcripts by keyboard at 390 CSS pixels.
+Reloading the valid example restored the exact browser transcript download.
+Verified on Windows with Chromium on 2026-12-15. This replays the existing
+BISECT snapshot against the two fixtures and leaves dependency migration
+under the [family contract](../rcount/docs/family-contract.md).

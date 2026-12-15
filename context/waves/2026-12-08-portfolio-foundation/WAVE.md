@@ -89,3 +89,11 @@ covers the first downloadable accepted report, keyboard retry, and
 the boundary between the current draft and accepted exports. The staged
 software archive tracks the exact RPLAN tree. Hosted provenance links
 the owning GRAPH revision.
+
+## RCOUNT downstream consumer acceptance
+
+At GRAPH `b3a219aa`, the [RCOUNT consumer replay](../../../projects/acceptance/rcount.md#bisect-consumer-replay)
+verified that the GRAPH and BISECT CLIs produce identical transcripts
+for the valid summary and tampered source. The standalone browser and
+NETWORK launcher agreed with the native transcript fields and restored
+the original download after recovery.
