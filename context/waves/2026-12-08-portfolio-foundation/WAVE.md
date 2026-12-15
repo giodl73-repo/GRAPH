@@ -74,3 +74,10 @@ can return a diagnostic before it signals readiness. Reader-selected package
 consistency remains in the workbench. The embedded browser test forces startup
 failure and retry, verifies a changed-source finding, and checks that restoring
 the consistent sample restores the exact report.
+
+## RLINE launcher readiness
+
+The [RLINE acceptance record](../../../projects/acceptance/rline.md)
+covers the first downloadable graph report, keyboard retry, and exact
+baseline recovery after malformed input. GRAPH publishes the reviewed
+source before NETWORK enables the readiness signal.
