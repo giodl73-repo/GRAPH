@@ -1,5 +1,5 @@
 """Package exact complete tracked source and original notices from clean Git."""
-import hashlib,html,json,shutil,subprocess,zipfile
+import hashlib,html,json,os,shutil,subprocess,zipfile
 from pathlib import Path
 B=Path(__file__).resolve().parent;R=B.parents[1];P=R/'target/plan-prototype/RPLAN';S=R/'target/plan-release/RPLAN'
 def run(*argv):return subprocess.check_output([str(x) for x in argv],cwd=R)
@@ -49,13 +49,18 @@ for path in sorted((rust/'licenses').rglob('*')):
         dest=S/'rust/licenses'/path.relative_to(rust/'licenses');copy(path,dest);rust_notices.append({'path':dest.relative_to(S).as_posix(),'sha256':sha(path.read_bytes())})
 assert rust_notices
 write(S/'rust/provenance.json',{'rustc':run('rustc','+1.95.0','-vV').decode().strip(),'notices':rust_notices,'copyright_sha256':sha((S/'rust/COPYRIGHT-library.html').read_bytes())})
-full_archive='https://github.com/giodl73-repo/RPLAN/archive/'+head+'.zip'
+owner=os.environ.get('RPLAN_GRAPH_OWNER_REVISION')
+repository='https://github.com/giodl73-repo/RPLAN'
+full_archive=f'{repository}/archive/{head}.zip'
+if owner:
+    repository=f'https://github.com/giodl73-repo/GRAPH/tree/{owner}/projects/rplan'
+    full_archive=f'https://github.com/giodl73-repo/GRAPH/archive/{owner}.zip'
 legal=['<h1>RPLAN plan workbench notices</h1><p>The complete tracked source snapshot retains the original RPLAN MIT LICENSE and existing public fixtures. Dependency/runtime original notices are separate. Pinned RCOUNT source is fetched only for compatibility rehearsal and is not mirrored into this artifact; no external dataset is added during packaging.</p><p><a href="LICENSE">Original RPLAN grant</a> · <a href="SOURCE-SCOPE.md">Source scope</a> · <a href="source-files.json">Exact tracked source files</a> · <a href="'+full_archive+'">Complete Git archive at this commit</a> · <a href="dependencies.json">Dependency record</a> · <a href="rust/COPYRIGHT-library.html">Rust runtime copyright</a> · <a href="rust/provenance.json">Rust notices</a></p>']
 for package in packages:
     legal.append('<h2>'+html.escape(package['name']+' '+package['version'])+'</h2><p>'+html.escape(package['license_metadata_for_software'] or 'See original notices')+'</p>')
     for notice in package['notices']:legal.append('<p><a href="'+html.escape(notice['path'])+'">'+html.escape(notice['path'])+'</a></p>')
 (S/'licenses.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RPLAN plan workbench licenses</title><body>'+''.join(legal)+'</body></html>',encoding='utf-8')
-write(S/'build.json',{'schema':'rplan.plan-workbench.v1','commit':head,'repository':'https://github.com/giodl73-repo/RPLAN','full_git_archive':full_archive,'source_scope':'SOURCE-SCOPE.md','source_files':len(source),'source_zip_sha256':sha((S/'source.zip').read_bytes()),'wasm_sha256':sha((S/'pkg/rplan_plan_workbench_bg.wasm').read_bytes()),'rustc':run('rustc','+1.95.0','-vV').decode().strip(),'wasm_bindgen':'0.2.127','runtime_files':runtime,'actual_wasm_memory_max_bytes':67108864,'limits_and_semantics':'MODEL.md','dependency_groups':len(packages),'rust_notice_files':len(rust_notices),'scope':'Original package readers, hashes and audit/certificate semantics over supplied data. Caller profiles, timestamps, lineage and provenance are unverified. No legal approval, fairness, release approval, data authenticity or consumer adoption.'})
+write(S/'build.json',{'schema':'rplan.plan-workbench.v1','commit':head,'repository':repository,**({'owner_commit':owner} if owner else {}),'full_git_archive':full_archive,'source_scope':'SOURCE-SCOPE.md','source_files':len(source),'source_zip_sha256':sha((S/'source.zip').read_bytes()),'wasm_sha256':sha((S/'pkg/rplan_plan_workbench_bg.wasm').read_bytes()),'rustc':run('rustc','+1.95.0','-vV').decode().strip(),'wasm_bindgen':'0.2.127','runtime_files':runtime,'actual_wasm_memory_max_bytes':67108864,'limits_and_semantics':'MODEL.md','dependency_groups':len(packages),'rust_notice_files':len(rust_notices),'scope':'Original package readers, hashes and audit/certificate semantics over supplied data. Caller profiles, timestamps, lineage and provenance are unverified. No legal approval, fairness, release approval, data authenticity or consumer adoption.'})
 files=[{'path':p.relative_to(S).as_posix(),'bytes':p.stat().st_size,'sha256':sha(p.read_bytes())} for p in sorted(S.rglob('*')) if p.is_file() and p.name!='inventory.json']
 runtime_bytes=sum((S/name).stat().st_size for name in runtime)
 assert runtime_bytes<=1048576 and (S/'source.zip').stat().st_size<=2097152 and sum(x['bytes'] for x in files)<=8388608

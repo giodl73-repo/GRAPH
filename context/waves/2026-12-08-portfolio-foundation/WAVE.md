@@ -81,3 +81,11 @@ The [RLINE acceptance record](../../../projects/acceptance/rline.md)
 covers the first downloadable graph report, keyboard retry, and exact
 baseline recovery after malformed input. GRAPH publishes the reviewed
 source before NETWORK enables the readiness signal.
+
+## RPLAN launcher readiness
+
+The [RPLAN acceptance record](../../../projects/acceptance/rplan.md)
+covers the first downloadable accepted report, keyboard retry, and
+the boundary between the current draft and accepted exports. The staged
+software archive tracks the exact RPLAN tree. Hosted provenance links
+the owning GRAPH revision.

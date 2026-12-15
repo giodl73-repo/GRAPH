@@ -3,6 +3,12 @@ const labels={plan:'RPLAN plan',context:'RCTX context',profile:'Explicit profile
 const texts=Object.fromEntries(Object.keys(labels).map(key=>[key,''])),present=new Set(),originals=new Map();
 let wanted=['plan-shape','population','contiguity'],info,worker,ready=false,generation=0,job=0,revision=0,pending,accepted;
 let readToken=0,reading=false,readName='',readCancel;
+let launcherState;
+function notifyLauncher(state) {
+ if(window.parent===window || launcherState===state)return;
+ launcherState=state;
+ window.parent.postMessage({type:'portfolio.workbench.status.v1',project:'RPLAN',state},location.origin);
+}
 function status(message){$('status').textContent=reading?`Reading ${readName}…`:message;}
 function enabled(){ $('run').disabled=!ready||!!pending||reading;$('open-file').disabled=!info; }
 function node(tag,text,cls){const result=document.createElement(tag);if(text!==undefined)result.textContent=text;if(cls)result.className=cls;return result;}
@@ -52,7 +58,7 @@ function beginWorker(){
   worker?.terminate();generation++;const mine=generation;ready=false;clearTimeout(pending?.timer);pending=undefined;enabled();status('Starting Rust… Accepted results remain available.');
   return new Promise((resolve,reject)=>{
     let startup;
-    function failure(message){if(mine!==generation)return;clearTimeout(startup);clearTimeout(pending?.timer);pending=undefined;ready=false;worker?.terminate();generation++;status(`Engine unavailable: ${message}. Retry preserves current inputs and accepted exports.`);enabled();reject(new Error(message));}
+    function failure(message){if(mine!==generation)return;clearTimeout(startup);clearTimeout(pending?.timer);pending=undefined;ready=false;worker?.terminate();generation++;status(`Engine unavailable: ${message}. Retry preserves current inputs and accepted exports.`);enabled();notifyLauncher('error');reject(new Error(message));}
     startup=setTimeout(()=>failure('12-second startup deadline'),12000);
     try{worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});}catch(error){failure(String(error));return;}
     worker.onerror=event=>{event.preventDefault();failure(event.message||'worker exception');};
@@ -71,7 +77,7 @@ function beginWorker(){
         if(typeof data.report!=='string'||encoder.encode(data.report).length>info.report_bytes)throw new Error('Worker returned an invalid or oversized report');
         const report=JSON.parse(data.report);
         if(report.kind!=='report'){status(`Native ${report.kind} (${report.phase}): ${report.message}. Accepted report retained.`);return;}
-        accepted={raw:data.report,report,request:completed.request,input:completed.input};renderAccepted();draftState();status('Rust report accepted. Supplied profiles, provenance and review/release conclusions remain unverified.');
+        accepted={raw:data.report,report,request:completed.request,input:completed.input};renderAccepted();draftState();status('Rust report accepted. Supplied profiles, provenance and review/release conclusions remain unverified.');notifyLauncher('ready');
       }catch(error){failure(String(error));}
     };
   });
@@ -81,7 +87,7 @@ function runCurrent(){
   const request=requestText();
   if(encoder.encode(request).length>info.request_bytes){status('Current request exceeds 1 MiB. Inputs and accepted exports retained.');return;}
   const id=++job,mine=generation;
-  const timer=setTimeout(()=>{if(mine!==generation||pending?.id!==id)return;worker.terminate();generation++;ready=false;pending=undefined;enabled();status('10-second computation deadline. Accepted exports and current drafts retained; retry the engine.');},10000);
+  const timer=setTimeout(()=>{if(mine!==generation||pending?.id!==id)return;worker.terminate();generation++;ready=false;pending=undefined;enabled();status('10-second computation deadline. Accepted exports and current drafts retained; retry the engine.');notifyLauncher('error');},10000);
   pending={id,timer,revision,request,input:requestObject()};enabled();status('Rust is checking the current input snapshot…');worker.postMessage({id,request});
 }
 async function openFile(file){
