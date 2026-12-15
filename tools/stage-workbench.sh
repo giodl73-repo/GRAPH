@@ -12,12 +12,17 @@ esac
 source_dir="${RUNNER_TEMP:?}/graph-$name-source"
 tree="$(git -C "$root" rev-parse "HEAD:projects/$name")"
 original_tree="$(git -C "$root" rev-parse "$revision^{tree}")"
-if [[ "$name" == rcount && "$tree" != "$original_tree" ]]; then
-    expected=$'Cargo.lock\nCargo.toml\nbrowser/package-workbench/tests/workbench.spec.js\nbrowser/package-workbench/verify-source.py\nbrowser/package-workbench/web/app.js\nbrowser/package-workbench/web/worker.js\ncontext/waves/2026-11-02-package-workbench/native-foundation.json'
-    test "$(git -C "$root" diff --name-only "$original_tree" "$tree")" = "$expected"
+if [[ "$tree" != "$original_tree" ]]; then
+    case "$name" in
+        rline) expected=$'A\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js' ;;
+        rcount)
+            expected=$'M\tCargo.lock\nM\tCargo.toml\nM\tbrowser/package-workbench/tests/workbench.spec.js\nM\tbrowser/package-workbench/verify-source.py\nM\tbrowser/package-workbench/web/app.js\nM\tbrowser/package-workbench/web/worker.js\nM\tcontext/waves/2026-11-02-package-workbench/native-foundation.json' ;;
+        *) echo "Unexpected change to $name since import" >&2; exit 1 ;;
+    esac
+    test "$(git -C "$root" diff --no-renames --name-status "$original_tree" "$tree")" = "$expected"
     graph_revision="$(git -C "$root" rev-parse HEAD)"
     date="$(git -C "$root" show -s --format=%cI "$graph_revision")"
-    revision="$(printf 'RCOUNT source from GRAPH revision %s\n' "$graph_revision" |
+    revision="$(printf '%s source from GRAPH revision %s\n' "${name^^}" "$graph_revision" |
         GIT_AUTHOR_NAME='GRAPH Pages' GIT_COMMITTER_NAME='GRAPH Pages' \
         GIT_AUTHOR_EMAIL='graph-pages@example.invalid' GIT_COMMITTER_EMAIL='graph-pages@example.invalid' \
         GIT_AUTHOR_DATE="$date" GIT_COMMITTER_DATE="$date" \

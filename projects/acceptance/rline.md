@@ -12,3 +12,13 @@ Tested revision: 5af80eb1972df68614a319556e2e30d215b29257, confirmed in the depl
 Environment and tool versions: Live GRAPH workbench, Edge 158.0.4370.61. Sample and invalid source were synthetic.
 Reviewer and review date: Integrating agent, 2026-12-09.
 Decision and open evidence: The public sample and recovery replay passed. This evidence covers the named fixture and deployed revision.
+
+## Browser readiness
+
+The [launcher](https://giodl73-repo.github.io/NETWORK/?portfolio=graph&project=RLINE)
+reports readiness after the five-node native report renders and can be
+downloaded. The [embedded test](../rline/tests/browser/launcher-readiness.spec.js)
+forces startup failure, retries by keyboard, rejects malformed graph JSON,
+and recovers the exact baseline report after reset. The
+[published provenance](https://giodl73-repo.github.io/GRAPH/rline/provenance.json)
+identifies the staged source.
