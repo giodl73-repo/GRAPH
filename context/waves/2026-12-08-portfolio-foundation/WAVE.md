@@ -101,3 +101,11 @@ the original download after recovery.
 RCOUNT's package build now binds the staged tree to the owning GRAPH
 revision. Its notice page links the exact RCOUNT source ZIP and the pinned
 GRAPH workspace archive through the published build record.
+
+## RLINE release provenance
+
+The host verifies the RLINE ZIP and license against the staged Git tree,
+then records the owning GRAPH revision and checksums in the existing
+[public receipt](https://giodl73-repo.github.io/GRAPH/rline/provenance.json).
+The local qualification passed against the live package and rejected a
+deliberately altered license.
