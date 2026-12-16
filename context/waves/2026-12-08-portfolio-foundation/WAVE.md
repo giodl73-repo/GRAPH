@@ -97,3 +97,7 @@ verified that the GRAPH and BISECT CLIs produce identical transcripts
 for the valid summary and tampered source. The standalone browser and
 NETWORK launcher agreed with the native transcript fields and restored
 the original download after recovery.
+
+RCOUNT's package build now binds the staged tree to the owning GRAPH
+revision. Its notice page links the exact RCOUNT source ZIP and the pinned
+GRAPH workspace archive through the published build record.
