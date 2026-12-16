@@ -1,5 +1,5 @@
 """Package exact complete tracked source and original notices from clean Git."""
-import hashlib,html,json,shutil,subprocess,zipfile
+import hashlib,html,json,os,shutil,subprocess,zipfile
 from pathlib import Path
 B=Path(__file__).resolve().parent;R=B.parents[1];P=R/'target/package-prototype/RCOUNT';S=R/'target/package-release/RCOUNT'
 def run(*argv):return subprocess.check_output([str(x) for x in argv],cwd=R)
@@ -67,13 +67,25 @@ for path in sorted((rust/'licenses').rglob('*')):
         dest=S/'rust/licenses'/path.relative_to(rust/'licenses');copy(path,dest);rust_notices.append({'path':dest.relative_to(S).as_posix(),'sha256':sha(path.read_bytes())})
 assert rust_notices
 write(S/'rust/provenance.json',{'rustc':run('rustc','+1.95.0','-vV').decode().strip(),'notices':rust_notices,'copyright_sha256':sha((S/'rust/COPYRIGHT-library.html').read_bytes())})
-full_archive='https://github.com/giodl73-repo/RCOUNT/archive/'+head+'.zip'
-legal=['<h1>RCOUNT package workbench notices</h1><p>The complete tracked source snapshot retains the original RCOUNT MIT grant and existing public source/provenance records. Browser examples are synthetic testing material, not official election evidence. Dependency/runtime original notices are separate; source-specific terms are not replaced by a blanket software grant. Native RLINE/RPLAN Git dependencies are not mirrored here; no external dataset is added during packaging.</p><p><a href="LICENSE">Original RCOUNT grant</a> · <a href="SOURCE-SCOPE.md">Source scope</a> · <a href="source-files.json">Exact tracked source files</a> · <a href="'+full_archive+'">Complete Git archive at this commit</a> · <a href="dependencies.json">Dependency record</a> · <a href="rust/COPYRIGHT-library.html">Rust runtime copyright</a> · <a href="rust/provenance.json">Rust notices</a></p>']
+owner=os.environ.get('RCOUNT_GRAPH_OWNER_REVISION')
+repository='https://github.com/giodl73-repo/RCOUNT'
+full_archive=f'{repository}/archive/{head}.zip'
+archive_label='Complete Git archive at this commit'
+tree=run('git','rev-parse',f'{head}^{{tree}}').decode().strip()
+if owner:
+    owner=run('git','rev-parse','--verify',f'{owner}^{{commit}}').decode().strip()
+    owner_tree=run('git','rev-parse',f'{owner}:projects/rcount').decode().strip()
+    if owner_tree!=tree:
+        raise ValueError('GRAPH owner revision does not contain the staged RCOUNT tree')
+    repository=f'https://github.com/giodl73-repo/GRAPH/tree/{owner}/projects/rcount'
+    full_archive=f'https://github.com/giodl73-repo/GRAPH/archive/{owner}.zip'
+    archive_label='Complete GRAPH archive at the host revision'
+legal=['<h1>RCOUNT package workbench notices</h1><p>The complete tracked source snapshot retains the original RCOUNT MIT grant and existing public source/provenance records. Browser examples are synthetic testing material, not official election evidence. Dependency/runtime original notices are separate; source-specific terms are not replaced by a blanket software grant. Native RLINE/RPLAN Git dependencies are not mirrored here; no external dataset is added during packaging.</p><p><a href="LICENSE">Original RCOUNT grant</a> · <a href="SOURCE-SCOPE.md">Source scope</a> · <a href="source-files.json">Exact tracked source files</a> · <a href="'+full_archive+'">'+archive_label+'</a> · <a href="dependencies.json">Dependency record</a> · <a href="rust/COPYRIGHT-library.html">Rust runtime copyright</a> · <a href="rust/provenance.json">Rust notices</a></p>']
 for package in packages:
     legal.append('<h2>'+html.escape(package['name']+' '+package['version'])+'</h2><p>'+html.escape(package['license_metadata_for_software'] or 'See original notices')+'</p>')
     for notice in package['notices']:legal.append('<p><a href="'+html.escape(notice['path'])+'">'+html.escape(notice['path'])+'</a></p>')
 (S/'licenses.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RCOUNT package workbench licenses</title><body>'+''.join(legal)+'</body></html>',encoding='utf-8')
-write(S/'build.json',{'schema':'rcount.package-workbench.v1','commit':head,'repository':'https://github.com/giodl73-repo/RCOUNT','full_git_archive':full_archive,'source_scope':'SOURCE-SCOPE.md','source_files':len(source),'source_zip_sha256':sha((S/'source.zip').read_bytes()),'wasm_sha256':sha((S/'pkg/rcount_package_workbench_bg.wasm').read_bytes()),'rustc':run('rustc','+1.95.0','-vV').decode().strip(),'wasm_bindgen':'0.2.127','runtime_files':runtime,'example_files':examples,'fixture_count':57,'actual_wasm_memory_max_bytes':67108864,'limits_and_semantics':'MODEL.md','dependency_groups':len(packages),'rust_notice_files':len(rust_notices),'scope':'Package/source consistency, native privacy/reconciliation checks, seeded sample and supported statistical replay over supplied bytes. Boundary methods are not statistically replayed. No source authenticity, election certification, canvass/district approval, or BISECT adoption.'})
+write(S/'build.json',{'schema':'rcount.package-workbench.v1','commit':head,'repository':repository,'tree':tree,**({'owner_commit':owner} if owner else {}),'full_git_archive':full_archive,'source_scope':'SOURCE-SCOPE.md','source_files':len(source),'source_zip_sha256':sha((S/'source.zip').read_bytes()),'wasm_sha256':sha((S/'pkg/rcount_package_workbench_bg.wasm').read_bytes()),'rustc':run('rustc','+1.95.0','-vV').decode().strip(),'wasm_bindgen':'0.2.127','runtime_files':runtime,'example_files':examples,'fixture_count':57,'actual_wasm_memory_max_bytes':67108864,'limits_and_semantics':'MODEL.md','dependency_groups':len(packages),'rust_notice_files':len(rust_notices),'scope':'Package/source consistency, native privacy/reconciliation checks, seeded sample and supported statistical replay over supplied bytes. Boundary methods are not statistically replayed. No source authenticity, election certification, canvass/district approval, or BISECT adoption.'})
 files=[{'path':p.relative_to(S).as_posix(),'bytes':p.stat().st_size,'sha256':sha(p.read_bytes())} for p in sorted(S.rglob('*')) if p.is_file() and p.name!='inventory.json']
 runtime_bytes=sum((S/name).stat().st_size for name in runtime)
 assert runtime_bytes<=1048576 and (S/'source.zip').stat().st_size<=4194304 and sum(x['bytes'] for x in files)<=16777216

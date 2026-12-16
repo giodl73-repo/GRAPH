@@ -49,3 +49,12 @@ Reloading the valid example restored the exact browser transcript download.
 Verified on Windows with Chromium on 2026-12-15. This replays the existing
 BISECT snapshot against the two fixtures and leaves dependency migration
 under the [family contract](../rcount/docs/family-contract.md).
+
+## GRAPH release source
+
+The public [build record](https://giodl73-repo.github.io/GRAPH/rcount/build.json)
+identifies the staged RCOUNT commit and tree, plus the GRAPH revision that
+owns that tree. The package build checks that the two trees match.
+The [RCOUNT source ZIP](https://giodl73-repo.github.io/GRAPH/rcount/source.zip)
+contains the exact staged project files. The complete archive linked from
+the notice page carries the enclosing GRAPH workspace at its pinned revision.
