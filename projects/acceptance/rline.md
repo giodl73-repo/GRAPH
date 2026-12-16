@@ -21,4 +21,6 @@ downloaded. The [embedded test](../rline/tests/browser/launcher-readiness.spec.j
 forces startup failure, retries by keyboard, rejects malformed graph JSON,
 and recovers the exact baseline report after reset. The
 [published provenance](https://giodl73-repo.github.io/GRAPH/rline/provenance.json)
-identifies the staged source.
+identifies the staged source, its Git tree, and the owning GRAPH revision.
+The release verifies every source ZIP file and the public license against
+that tree and records SHA-256 hashes for the ZIP, WASM, and JavaScript bindings.

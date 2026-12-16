@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/workbenches.yml
       - tools/stage-workbench.sh
+      - tools/qualify-rline-receipt.py
       - projects/rline/**
       - projects/rplan/**
       - projects/rcount/**

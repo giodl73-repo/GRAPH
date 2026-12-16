@@ -50,7 +50,7 @@ case "$name" in
         npm ci --fetch-retries=1 --fetch-timeout=60000
         npx playwright install --with-deps chromium
         python -B tools/build-pages.py
-        python -c "import json; assert not json.load(open('dist/RLINE/provenance.json'))['dirty']"
+        python "$root/tools/qualify-rline-receipt.py" dist/RLINE "$graph_revision" "$tree" "$revision"
         npm run test:pages
         site=dist/RLINE
         ;;
