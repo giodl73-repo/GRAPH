@@ -109,3 +109,13 @@ then records the owning GRAPH revision and checksums in the existing
 [public receipt](https://giodl73-repo.github.io/GRAPH/rline/provenance.json).
 The local qualification passed against the live package and rejected a
 deliberately altered license.
+
+## GRAPH workbench acceptance replay
+
+At `ffaf1555`, the three live workflows passed at mobile and desktop
+widths. The public archive files matched the three project trees and
+the WASM digests matched the receipts. RPLAN's disconnected fixture
+returned a native contiguity failure with witnesses, and loading the
+connected fixture restored the original report bytes. The locked RPLAN
+workspace tests passed. The updated acceptance record cleared the three
+missing CHARTER items. All three project membership checks passed.
