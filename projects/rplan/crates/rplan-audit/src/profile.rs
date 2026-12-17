@@ -1,6 +1,7 @@
 //! Portable forms of the original CLI chamber/profile applicability checks.
 //! Applicability is a package contract check, not a determination of law.
 use crate::{Chamber, LegalProfile};
+use rplan_core::RplanDocument;
 
 pub fn parse_plan_chamber(value: &str) -> Result<Chamber, String> {
     match value {
@@ -14,8 +15,7 @@ pub fn parse_plan_chamber(value: &str) -> Result<Chamber, String> {
 }
 
 pub fn validate_profile_applicability(
-    jurisdiction: &str,
-    year: Option<u16>,
+    document: &RplanDocument,
     plan_chamber: &Chamber,
     profile: &LegalProfile,
 ) -> Result<(), String> {
@@ -25,13 +25,13 @@ pub fn validate_profile_applicability(
             profile.chamber, plan_chamber
         ));
     }
-    if profile.jurisdiction != "US" && profile.jurisdiction != jurisdiction {
+    if profile.jurisdiction != "US" && profile.jurisdiction != document.metadata.jurisdiction {
         return Err(format!(
             "legal profile jurisdiction '{}' does not match plan jurisdiction '{}'",
-            profile.jurisdiction, jurisdiction
+            profile.jurisdiction, document.metadata.jurisdiction
         ));
     }
-    if let Some(plan_year) = year {
+    if let Some(plan_year) = document.plan.units.year {
         if profile.year != plan_year {
             return Err(format!(
                 "legal profile year {} does not match plan year {}",

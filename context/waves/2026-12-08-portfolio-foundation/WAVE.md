@@ -122,14 +122,17 @@ missing CHARTER items. All three project membership checks passed.
 
 ## RPLAN BICK boundary candidate
 
-On GRAPH base 54f96f6dc20a8d8abbc5cb9c84e537bd210637c8, the
-[CHARTER BICK bakeoff](https://github.com/giodl73-repo/CHARTER/blob/main/contracts/bick/rplan-io-boundary.md)
-patch reduces the native workspace's normal internal edges from five to four.
-RPLAN audit accepts the jurisdiction and optional year already available to its
-CLI and WASM callers. The audit crate retains its I/O fixture dev dependency.
+On GRAPH base 54f96f6dc20a8d8abbc5cb9c84e537bd210637c8, BICK reports
+four native normal workspace dependency edges, down from five. Shared
+document types now live with the plan domain model in rplan-core.
+rplan-io re-exports them under their existing paths. Audit accepts the
+same document type and keeps rplan-io as a dev dependency for its fixtures.
+The CLI and WASM adapters keep their existing calls. Rust reflection can
+observe the new defining path of the document types.
 
-Locked offline native workspace and workbench tests passed. The locked offline
-wasm32-unknown-unknown library build passed. Candidate native and Node WASM
-responses matched the bakeoff baseline WASM bytes for the connected and
-disconnected samples and both jurisdiction and year mismatch cases.
-The public Rust function signature change awaits owner review.
+Locked offline native workspace and workbench tests passed. The locked
+offline wasm32-unknown-unknown library build passed. Candidate native and
+Node WASM responses matched the earlier bakeoff's baseline WASM bytes for
+the connected and disconnected samples and both jurisdiction and year
+mismatch cases. The parser-only rebuild measurement in CHARTER was for
+the earlier scalar-input candidate.
