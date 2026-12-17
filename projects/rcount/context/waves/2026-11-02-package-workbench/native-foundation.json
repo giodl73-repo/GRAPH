@@ -239,7 +239,7 @@
     {
       "path": "crates/rcount-stats/Cargo.toml",
       "segment": "whole",
-      "sha256": "7016612473bc6365a6caf075a7a620e9b83563456d83cc546f01b0b2d6d54233"
+      "sha256": "5137c5d9d639831774d31dd63618b89568dc46761b8823ae429adae3d500874a"
     },
     {
       "path": "crates/rcount-stats/src/lib.rs",
