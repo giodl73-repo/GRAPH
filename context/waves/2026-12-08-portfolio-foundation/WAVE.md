@@ -136,3 +136,17 @@ Node WASM responses matched the earlier bakeoff's baseline WASM bytes for
 the connected and disconnected samples and both jurisdiction and year
 mismatch cases. The parser-only rebuild measurement in CHARTER was for
 the earlier scalar-input candidate.
+
+## RLINE BICK role review
+
+On GRAPH base c09e58d3202d0f6dbe6eca9a19432599cc5a5541, RLINE's
+rctx-core is a kit. It exposes reusable context, hashing and crosswalk
+verification primitives with zero workspace dependencies. RHIST's lineage
+verifier is an implementation that consumes these primitives. Declaring both
+roles removes the inferred rhist-core to rctx-core finding while preserving
+the actual Cargo edge. The rhist-io to rhist-core finding remains for API
+review because the I/O crate calls verification and hashing behavior.
+
+Pinned Rust 1.95.0 locked offline workspace and all-features workbench
+adapter tests passed. BICK advisory replay retained one dependency finding.
+The change is Cargo metadata only.
