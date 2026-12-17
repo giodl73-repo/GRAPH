@@ -307,7 +307,12 @@ fn validate_profile_applicability(
     plan_chamber: &Chamber,
     profile: &LegalProfile,
 ) -> Result<()> {
-    rplan_audit::validate_profile_applicability(document, plan_chamber, profile)
+    rplan_audit::validate_profile_applicability(
+        &document.metadata.jurisdiction,
+        document.plan.units.year,
+        plan_chamber,
+        profile,
+    )
         .map_err(anyhow::Error::msg)
 }
 

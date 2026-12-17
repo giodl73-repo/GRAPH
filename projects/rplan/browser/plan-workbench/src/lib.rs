@@ -243,7 +243,12 @@ fn report(input: &str) -> Result<Value, Value> {
             serde_json::from_str(raw).map_err(|e| native_error("profile", e))?;
         let chamber = parse_plan_chamber(&document.metadata.chamber)
             .map_err(|e| native_error("profile", e))?;
-        validate_profile_applicability(document, &chamber, &profile)
+        validate_profile_applicability(
+            &document.metadata.jurisdiction,
+            document.plan.units.year,
+            &chamber,
+            &profile,
+        )
             .map_err(|e| native_error("profile", e))?;
         let lineage = request
             .lineage

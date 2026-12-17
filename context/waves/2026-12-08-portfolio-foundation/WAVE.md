@@ -119,3 +119,17 @@ returned a native contiguity failure with witnesses, and loading the
 connected fixture restored the original report bytes. The locked RPLAN
 workspace tests passed. The updated acceptance record cleared the three
 missing CHARTER items. All three project membership checks passed.
+
+## RPLAN BICK boundary candidate
+
+On GRAPH base 54f96f6dc20a8d8abbc5cb9c84e537bd210637c8, the
+[CHARTER BICK bakeoff](https://github.com/giodl73-repo/CHARTER/blob/main/contracts/bick/rplan-io-boundary.md)
+patch reduces the native workspace's normal internal edges from five to four.
+RPLAN audit accepts the jurisdiction and optional year already available to its
+CLI and WASM callers. The audit crate retains its I/O fixture dev dependency.
+
+Locked offline native workspace and workbench tests passed. The locked offline
+wasm32-unknown-unknown library build passed. Candidate native and Node WASM
+responses matched the bakeoff baseline WASM bytes for the connected and
+disconnected samples and both jurisdiction and year mismatch cases.
+The public Rust function signature change awaits owner review.
