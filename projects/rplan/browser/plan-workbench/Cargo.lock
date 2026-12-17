@@ -109,7 +109,6 @@ name = "rplan-audit"
 version = "0.1.0"
 dependencies = [
  "rplan-core",
- "rplan-io",
  "serde",
  "serde_json",
  "sha2",

@@ -1,7 +1,7 @@
 //! Portable forms of the original CLI chamber/profile applicability checks.
 //! Applicability is a package contract check, not a determination of law.
 use crate::{Chamber, LegalProfile};
-use rplan_io::RplanDocument;
+use rplan_core::RplanDocument;
 
 pub fn parse_plan_chamber(value: &str) -> Result<Chamber, String> {
     match value {
