@@ -150,3 +150,12 @@ review because the I/O crate calls verification and hashing behavior.
 Pinned Rust 1.95.0 locked offline workspace and all-features workbench
 adapter tests passed. BICK advisory replay retained one dependency finding.
 The change is Cargo metadata only.
+
+## RCOUNT statistics role
+
+On GRAPH base 765b093a5e1b010cafb4bd439ca489a5a38dc362, rcount-stats
+provides deterministic statistical primitives and has zero internal
+dependencies. Declare it as a kit and update only its protected manifest hash.
+All 811 protected entries verify. Rust 1.95.0 locked offline native workspace
+and workbench tests passed. BICK findings fell from seven to six. All eleven
+production workspace edges remain, and the analysis behavior is unchanged.
