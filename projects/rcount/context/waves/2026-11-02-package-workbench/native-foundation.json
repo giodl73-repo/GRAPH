@@ -64,7 +64,12 @@
     {
       "path": "crates/rcount-contract/src/lib.rs",
       "segment": "whole",
-      "sha256": "ab765bc1b553f5d9e089f6b70e5dfc9801c1afbdde16db0f76a7be423ea97994"
+      "sha256": "0f40894d984fb082b1b6a758ae778b7a5445b7c4f833776fe665ab06128c2d47"
+    },
+    {
+      "path": "crates/rcount-contract/src/package.rs",
+      "segment": "whole",
+      "sha256": "d9405e3aef2e1f404594083364f8314ee14e62b678925a71d86cc42b4e7a32a7"
     },
     {
       "path": "crates/rcount-core/Cargo.toml",
@@ -254,7 +259,7 @@
     {
       "path": "crates/rcount-io/src/lib.rs",
       "segment": "whole",
-      "sha256": "3e5b36f2a8bc7fb084074fa058a0739b611eb8725fcc5b68a3cece99ba44a4f0"
+      "sha256": "0afae83d40634d3be289849fcb65a5279515774acae08d6f61d1ca73f209dc87"
     },
     {
       "path": "crates/rcount-io/src/lib.rs",
