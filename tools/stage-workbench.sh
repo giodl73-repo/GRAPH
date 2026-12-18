@@ -15,10 +15,10 @@ original_tree="$(git -C "$root" rev-parse "$revision^{tree}")"
 graph_revision="$(git -C "$root" rev-parse HEAD)"
 if [[ "$tree" != "$original_tree" ]]; then
     case "$name" in
-        rplan) expected=$'M\tbrowser/plan-workbench/package-site.py\nM\tbrowser/plan-workbench/package.json\nM\tbrowser/plan-workbench/tests/delivery.spec.js\nA\tbrowser/plan-workbench/tests/launcher-readiness.spec.js\nM\tbrowser/plan-workbench/web/app.js' ;;
-        rline) expected=$'A\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js' ;;
+        rplan) expected=$'M\tbrowser/plan-workbench/Cargo.lock\nM\tbrowser/plan-workbench/Cargo.toml\nM\tbrowser/plan-workbench/package-site.py\nM\tbrowser/plan-workbench/package.json\nM\tbrowser/plan-workbench/tests/delivery.spec.js\nA\tbrowser/plan-workbench/tests/launcher-readiness.spec.js\nM\tbrowser/plan-workbench/web/app.js\nM\tcrates/rplan-audit/Cargo.toml\nM\tcrates/rplan-audit/src/profile.rs\nM\tcrates/rplan-cli/Cargo.toml\nM\tcrates/rplan-core/Cargo.toml\nA\tcrates/rplan-core/src/document.rs\nM\tcrates/rplan-core/src/lib.rs\nM\tcrates/rplan-io/Cargo.toml\nM\tcrates/rplan-io/src/lib.rs' ;;
+        rline) expected=$'M\tcrates/rctx-core/Cargo.toml\nM\tcrates/rhist-core/Cargo.toml\nA\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js' ;;
         rcount)
-            expected=$'M\tCargo.lock\nM\tCargo.toml\nM\tbrowser/package-workbench/package-site.py\nM\tbrowser/package-workbench/tests/workbench.spec.js\nM\tbrowser/package-workbench/verify-source.py\nM\tbrowser/package-workbench/web/app.js\nM\tbrowser/package-workbench/web/worker.js\nM\tcontext/waves/2026-11-02-package-workbench/native-foundation.json' ;;
+            expected=$'M\tCargo.lock\nM\tCargo.toml\nM\tbrowser/package-workbench/package-site.py\nM\tbrowser/package-workbench/tests/workbench.spec.js\nM\tbrowser/package-workbench/verify-source.py\nM\tbrowser/package-workbench/web/app.js\nM\tbrowser/package-workbench/web/worker.js\nM\tcontext/waves/2026-11-02-package-workbench/native-foundation.json\nM\tcrates/rcount-stats/Cargo.toml' ;;
         *) echo "Unexpected change to $name since import" >&2; exit 1 ;;
     esac
     test "$(git -C "$root" diff --no-renames --name-status "$original_tree" "$tree")" = "$expected"

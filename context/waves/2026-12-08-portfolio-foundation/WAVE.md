@@ -159,3 +159,16 @@ dependencies. Declare it as a kit and update only its protected manifest hash.
 All 811 protected entries verify. Rust 1.95.0 locked offline native workspace
 and workbench tests passed. BICK findings fell from seven to six. All eleven
 production workspace edges remain, and the analysis behavior is unchanged.
+
+
+## RPLAN BICK role declarations and Pages source qualification
+
+On GRAPH base e2cc588, RPLAN declares the core contract, I/O and audit
+implementations, and CLI and workbench entry points. BICK enforcement
+passed in both workspaces. The browser path dependencies and mixed target
+remain advisory. Locked offline tests passed with 70 native and nine
+browser tests.
+
+Pages accepts the exact reviewed path deltas from the original import pins
+for RPLAN, RLINE, and RCOUNT. The comparison matched all three staged
+trees. Hosted workbench builds and deployment remain pending.
