@@ -310,3 +310,9 @@ contract. It still uses the core verifier for validation behavior.
 
 All 279 locked workspace tests and the browser WASM check passed.
 The native foundation verifier matched all 819 protected entries.
+
+### RCOUNT district aggregation transcript
+
+On GRAPH base b53dd68, move the serialized district aggregation transcript, its check and total records, and its version identifier to rcount-contract. The district implementation re-exports the same public names. It consumes ledger records and hashing directly from the contract and still uses core verification and native IO.
+
+The RCOUNT workspace passed 279 native tests. The browser workbench passed a locked wasm32 check, and both the shared lock verification and all 820 foundation hashes passed. Hosted workbench checks are pending.

@@ -1,8 +1,10 @@
-use rcount_core::{
-    package_content_hash, verify_jurisdiction_total, verify_lineage_conservation, verify_package,
-    CountStatus, LineageKind, RcountPackage, RctxReference, ReportingUnit, ReportingUnitKind,
-    ReportingUnitLineage, Selection, SelectionKind, SelectionTotal, Summary,
+use rcount_contract::hash::package_content_hash;
+use rcount_contract::{
+    Contest, CountStatus, LineageKind, RcountCoreError, RcountPackage, RctxReference,
+    ReportingUnit, ReportingUnitKind, ReportingUnitLineage, Selection, SelectionKind,
+    SelectionTotal, Summary, RCOUNT_VERSION,
 };
+use rcount_core::{verify_jurisdiction_total, verify_lineage_conservation, verify_package};
 use rplan_core::{CanonicalOrder, DistrictPlan, PlanUnitIndex, RplanContext, UnitKind};
 use rplan_io::{read_rctx_str, read_rplan_str, RplanDocument, RplanMetadataV02, RplanProvenance};
 use serde::{Deserialize, Serialize};
@@ -11,12 +13,15 @@ use std::io::BufRead;
 use std::path::Path;
 use thiserror::Error;
 
-pub const RCOUNT_DISTRICT_AGGREGATION_VERSION: &str = "0.1-draft";
+pub use rcount_contract::district_transcript::{
+    DistrictAggregationCheck, DistrictAggregationTranscript, DistrictTotal,
+    RCOUNT_DISTRICT_AGGREGATION_VERSION,
+};
 
 #[derive(Debug, Error)]
 pub enum RcountDistrictError {
     #[error("core error: {0}")]
-    Core(#[from] rcount_core::RcountCoreError),
+    Core(#[from] RcountCoreError),
     #[error("io error: {0}")]
     Io(#[from] rcount_io::RcountIoError),
     #[error("rplan core error: {0}")]
@@ -64,41 +69,6 @@ pub enum RcountDistrictError {
     },
     #[error("district aggregation total overflow for field {field}")]
     DistrictTotalOverflow { field: String },
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct DistrictAggregationCheck {
-    pub equation_id: String,
-    pub district_id: u32,
-    pub district_label: String,
-    pub source_reporting_unit_count: usize,
-    pub status: String,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct DistrictTotal {
-    pub district_id: u32,
-    pub district_label: String,
-    pub source_reporting_unit_ids: Vec<String>,
-    pub summary: Summary,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct DistrictAggregationTranscript {
-    pub aggregation_version: String,
-    pub rcount_package_content_hash: String,
-    pub rplan_plan_hash: String,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub rctx_context_hash: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub rctx_reference_id: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub rctx_crosswalk_hash: Option<String>,
-    pub contest_id: String,
-    pub status: CountStatus,
-    pub unit_universe_hash: String,
-    pub district_totals: Vec<DistrictTotal>,
-    pub checks: Vec<DistrictAggregationCheck>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -589,7 +559,7 @@ fn index_plan_unit_summaries<'a>(
 }
 
 fn aggregate_direct(
-    contest: &rcount_core::Contest,
+    contest: &Contest,
     package: &RcountPackage,
     plan: &DistrictPlan,
     contest_id: &str,
@@ -636,7 +606,7 @@ fn aggregate_direct(
 }
 
 fn aggregate_with_crosswalk(
-    contest: &rcount_core::Contest,
+    contest: &Contest,
     package: &RcountPackage,
     plan: &DistrictPlan,
     crosswalks: &[rctx_core::CrosswalkRecord],
@@ -725,7 +695,7 @@ struct DistrictAccumulator {
 }
 
 impl DistrictAccumulator {
-    fn new(contest: &rcount_core::Contest) -> Self {
+    fn new(contest: &Contest) -> Self {
         Self {
             selection_votes: contest
                 .selections
@@ -787,7 +757,7 @@ impl DistrictAccumulator {
 
     fn into_summary(
         self,
-        contest: &rcount_core::Contest,
+        contest: &Contest,
         contest_id: &str,
         status: CountStatus,
         district_id: usize,
@@ -852,7 +822,7 @@ fn district_label(plan: &DistrictPlan, district_id: usize) -> String {
 }
 
 fn sum_sources_for_district(
-    contest: &rcount_core::Contest,
+    contest: &Contest,
     contest_id: &str,
     status: CountStatus,
     district_id: usize,
@@ -1042,7 +1012,7 @@ fn synthetic_cycle_package(
     units: &[(&str, &str, Option<&str>, (i64, i64, i64, i64, i64, i64))],
     lineage: Vec<ReportingUnitLineage>,
 ) -> RcountPackage {
-    let contest = rcount_core::Contest {
+    let contest = Contest {
         contest_id: contest_id.to_string(),
         title: "Synthetic Cycle Mayor".to_string(),
         vote_for: 1,
@@ -1094,7 +1064,7 @@ fn synthetic_cycle_package(
     summaries.push(jurisdiction_summary(contest_id, status, &summaries));
 
     RcountPackage {
-        rcount_version: rcount_core::RCOUNT_VERSION.to_string(),
+        rcount_version: RCOUNT_VERSION.to_string(),
         contests: vec![contest],
         reporting_units,
         batches: vec![],
@@ -1415,9 +1385,7 @@ mod tests {
         let err = verify_synthetic_multi_election_harness(&harness).unwrap_err();
         assert!(matches!(
             err,
-            RcountDistrictError::Core(
-                rcount_core::RcountCoreError::MissingCurrentLineageUnit { .. }
-            )
+            RcountDistrictError::Core(RcountCoreError::MissingCurrentLineageUnit { .. })
         ));
     }
 

@@ -7,6 +7,7 @@ license.workspace = true
 description = "Optional RCOUNT district aggregation over RPLAN/RCTX assignments"
 
 [dependencies]
+rcount-contract = { path = "../rcount-contract" }
 rcount-core = { path = "../rcount-core" }
 rcount-io = { path = "../rcount-io" }
 rctx-core.workspace = true
