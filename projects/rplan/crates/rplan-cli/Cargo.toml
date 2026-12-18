@@ -10,6 +10,9 @@ description = "RPLAN command-line tools"
 name = "rplan"
 path = "src/main.rs"
 
+[package.metadata.bick]
+role = "binary"
+
 [dependencies]
 rplan-audit = { path = "../rplan-audit" }
 rplan-io = { path = "../rplan-io" }
