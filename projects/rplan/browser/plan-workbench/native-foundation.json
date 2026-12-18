@@ -97,5 +97,16 @@
   ],
   "constraint": "Only delegate existing private CLI chamber/profile checks into shared portable audit helpers. All original tests and remaining foundation files retain canonical Git text; capture CLI bytes before/after.",
   "original_cli_inline_tests_sha256": "b1b968ae1c97689921e2801666d12cb1af5ccd9871ffb618f6974793d80172c6",
-  "original_cli_before_profile_helpers_sha256": "571efe37c978335a96873f8cc34280daf9c3e83ece18300f3a1291ee4ade0d62"
+  "original_cli_before_profile_helpers_sha256": "571efe37c978335a96873f8cc34280daf9c3e83ece18300f3a1291ee4ade0d62",
+  "reviewed_graph_source": "332299499b715db8c24ae294ba81b72039598f60",
+  "reviewed_graph_files": {
+    "crates/rplan-audit/Cargo.toml": "e8dc458ae9f378b7029abf9ab6bb6e2b4dfca1edc878f59a0a4a8f4758ccba51",
+    "crates/rplan-audit/src/profile.rs": "ed5dcf4798d88757354962feb2681c0372162f8ebdf3c104fbd34fd00c8d00ef",
+    "crates/rplan-cli/Cargo.toml": "9eca68a343f901d3f76c35b77802d80799509d80092cd40c689a4cd88f7ff5ee",
+    "crates/rplan-core/Cargo.toml": "d9a6573b2b4f4535946266510f9dd21fdc30401657037b2f26b937ee1a323c3d",
+    "crates/rplan-core/src/document.rs": "b8909a500d593d98183a97f429f3c52e0b899800a9b4bc951202b7a51864fe33",
+    "crates/rplan-core/src/lib.rs": "54af5c455daa690309dc67a18a619aeab946d22b9c932b402cfab1d4ba00e930",
+    "crates/rplan-io/Cargo.toml": "0b3267a49a41d92a3c5d06950d8af59132846964331919bc986411f9b70254fa",
+    "crates/rplan-io/src/lib.rs": "f7d836c6690fe65bcb051b0014c1c5143d0279c6cf7fc0026c304047a18d09c2"
+  }
 }
