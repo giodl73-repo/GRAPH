@@ -1,5 +1,5 @@
 use rcount_contract::hash::package_content_hash;
-use rcount_contract::package::{PackageReader, RcountManifest};
+use rcount_contract::package::{AuditPackageSource, RcountManifest};
 use rcount_contract::{
     AuditAlgorithmDecision, AuditAlgorithmRun, EquationPass, RationalValue, RcountCoreError,
     RcountPackage, ReportingUnitKind, StatusEventType, ALPHA_MARTINGALE_METHOD_ID,
@@ -9,9 +9,6 @@ use rcount_contract::{
     SOBA_OBSERVABLE_BALLOT_AUDIT_METHOD_ID, STRATIFIED_HYBRID_RLA_METHOD_ID,
 };
 use rcount_core::{verify_canvass_correction_event, verify_jurisdiction_total, verify_package};
-use rcount_io::{
-    read_package_with_reader, verify_source_index_with_reader, FileSystemReader, RcountIoError,
-};
 use rcount_stats::{
     replay_bravo_ballot_polling, replay_fixed_bet_bounded_mean_martingale,
     replay_kaplan_markov_macro_bound, replay_kaplan_markov_taint_product,
@@ -25,8 +22,6 @@ use thiserror::Error;
 
 #[derive(Debug, Error)]
 pub enum RcountAuditError {
-    #[error("io error: {0}")]
-    Io(#[from] RcountIoError),
     #[error("core error: {0}")]
     Core(#[from] RcountCoreError),
     #[error("json error: {0}")]
@@ -78,17 +73,10 @@ pub fn replay_audit_algorithm_statistics(run: &AuditAlgorithmRun) -> AlgorithmRe
     }
 }
 
-pub fn verify_package_dir(dir: &Path) -> VerificationTranscript {
-    verify_package_with_reader(&FileSystemReader, dir)
-}
-
-/// Run the unchanged package checks against a read-only storage backend.
-pub fn verify_package_with_reader(
-    reader: &impl PackageReader,
-    dir: &Path,
-) -> VerificationTranscript {
-    match read_package_with_reader(reader, dir) {
-        Ok((manifest, package)) => verify_loaded_package(reader, dir, &manifest, &package),
+/// Verify a decoded package and its original source evidence.
+pub fn verify_audit_package(source: &impl AuditPackageSource) -> VerificationTranscript {
+    match source.read_package() {
+        Ok((manifest, package)) => verify_loaded_package(source, &manifest, &package),
         Err(err) => VerificationTranscript {
             transcript_version: RCOUNT_AUDIT_TRANSCRIPT_VERSION.to_string(),
             verifier: "rcount-audit".to_string(),
@@ -590,15 +578,8 @@ fn rational_to_core(value: Rational) -> RationalValue {
     }
 }
 
-pub fn verify_and_write_transcript(dir: &Path) -> Result<VerificationTranscript, RcountAuditError> {
-    let transcript = verify_package_dir(dir);
-    write_verification_transcript(dir, &transcript)?;
-    Ok(transcript)
-}
-
 fn verify_loaded_package(
-    reader: &impl PackageReader,
-    dir: &Path,
+    source: &impl AuditPackageSource,
     manifest: &RcountManifest,
     package: &RcountPackage,
 ) -> VerificationTranscript {
@@ -660,7 +641,7 @@ fn verify_loaded_package(
         }
     }
 
-    match verify_source_index_with_reader(reader, dir) {
+    match source.verify_source_index() {
         Ok(source_checks) => {
             checks.extend(source_checks.into_iter().map(|source| CheckResult {
                 equation_id: "source_hash_match".to_string(),
@@ -811,6 +792,14 @@ fn equation_id_for_core_error(err: &RcountCoreError) -> &'static str {
         | RcountCoreError::MissingStatusSummaries { .. } => "canvass_correction_event",
         _ => "contest_selection_sum",
     }
+}
+
+#[cfg(test)]
+fn verify_package_dir(dir: &Path) -> VerificationTranscript {
+    verify_audit_package(&rcount_io::PackageDirectory {
+        reader: &rcount_io::FileSystemReader,
+        dir,
+    })
 }
 
 #[cfg(test)]

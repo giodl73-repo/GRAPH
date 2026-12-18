@@ -77,6 +77,14 @@ pub struct SourceCheck {
     pub sha256: String,
 }
 
+/// Decoded package and source verification supplied by a storage adapter.
+pub trait AuditPackageSource {
+    type Error: std::fmt::Display;
+
+    fn read_package(&self) -> Result<(RcountManifest, crate::RcountPackage), Self::Error>;
+    fn verify_source_index(&self) -> Result<Vec<SourceCheck>, Self::Error>;
+}
+
 /// Read-only package storage. Implementations must return original file bytes.
 /// Path interpretation belongs to the backend; browser adapters should admit only
 /// canonical package-relative paths before calling the verifier.

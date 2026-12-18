@@ -14,12 +14,12 @@
     {
       "path": "crates/rcount-audit/Cargo.toml",
       "segment": "whole",
-      "sha256": "30dd3950b6f955bdf172af9c772ace5b02451567e7a31b4be4bd6a2aa213ba9a"
+      "sha256": "90e089903a6d05bc3216c6d8f79034e27859c6d7b84ce68b0aeb1773672b9610"
     },
     {
       "path": "crates/rcount-audit/examples/write_summary_basic_transcript.rs",
       "segment": "whole",
-      "sha256": "e1cc31a6467c2970174f7ebb6907931e596e24cf7786388628a62dc3c42dd576"
+      "sha256": "d20ebf2ee18c15f14a931e4f836fb9743a0097ac3b8a3dffafb534b35636d31f"
     },
     {
       "path": "crates/rcount-audit/src/lib.rs",
@@ -34,7 +34,7 @@
     {
       "path": "crates/rcount-cli/src/main.rs",
       "segment": "whole",
-      "sha256": "6459fe32d743415b467f0e868c5acba7d01ee52fb5526ca7349c2f55b2aaa778"
+      "sha256": "caf7ddfc17447d363af36b099566aa50e18aa74768c0e0df67d6a3a8e23f1177"
     },
     {
       "path": "crates/rcount-cli/tests/verify_cli.rs",
@@ -74,7 +74,7 @@
     {
       "path": "crates/rcount-contract/src/package.rs",
       "segment": "whole",
-      "sha256": "d9405e3aef2e1f404594083364f8314ee14e62b678925a71d86cc42b4e7a32a7"
+      "sha256": "c8257dd76c925df2c87a48c87726ae0ca9f8deeb41f91ebf4cff71426494a964"
     },
     {
       "path": "crates/rcount-core/Cargo.toml",
@@ -264,7 +264,7 @@
     {
       "path": "crates/rcount-io/src/lib.rs",
       "segment": "whole",
-      "sha256": "0afae83d40634d3be289849fcb65a5279515774acae08d6f61d1ca73f209dc87"
+      "sha256": "9ea42f285039bad22b184660f4eaadca9acb7647d21d6ca2c546508f4ccec575"
     },
     {
       "path": "crates/rcount-io/src/lib.rs",

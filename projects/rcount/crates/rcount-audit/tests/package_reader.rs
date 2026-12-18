@@ -1,8 +1,19 @@
-use rcount_audit::{verify_package_dir, verify_package_with_reader, VerificationStatus};
-use rcount_io::{read_package_with_reader, PackageReader};
+use rcount_audit::{verify_audit_package, VerificationStatus};
+use rcount_io::{read_package_with_reader, FileSystemReader, PackageDirectory, PackageReader};
 use std::collections::BTreeMap;
 use std::io::{self, BufRead, Cursor};
 use std::path::{Path, PathBuf};
+
+fn verify_package_dir(dir: &Path) -> rcount_audit::VerificationTranscript {
+    verify_package_with_reader(&FileSystemReader, dir)
+}
+
+fn verify_package_with_reader(
+    reader: &impl PackageReader,
+    dir: &Path,
+) -> rcount_audit::VerificationTranscript {
+    verify_audit_package(&PackageDirectory { reader, dir })
+}
 
 struct MemoryReader(BTreeMap<PathBuf, Vec<u8>>);
 

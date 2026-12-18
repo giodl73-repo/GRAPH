@@ -259,6 +259,24 @@ pub fn read_package_dir(dir: &Path) -> Result<(RcountManifest, RcountPackage), R
     read_package_with_reader(&FileSystemReader, dir)
 }
 
+/// A package rooted in a read-only storage backend.
+pub struct PackageDirectory<'a, R> {
+    pub reader: &'a R,
+    pub dir: &'a Path,
+}
+
+impl<R: PackageReader> rcount_contract::package::AuditPackageSource for PackageDirectory<'_, R> {
+    type Error = RcountIoError;
+
+    fn read_package(&self) -> Result<(RcountManifest, RcountPackage), Self::Error> {
+        read_package_with_reader(self.reader, self.dir)
+    }
+
+    fn verify_source_index(&self) -> Result<Vec<SourceCheck>, Self::Error> {
+        verify_source_index_with_reader(self.reader, self.dir)
+    }
+}
+
 /// Read and hash a complete package through a supplied storage backend.
 pub fn read_package_with_reader(
     reader: &impl PackageReader,

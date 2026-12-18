@@ -1,4 +1,4 @@
-use rcount_audit::{replay_audit_algorithm_statistics, verify_package_with_reader};
+use rcount_audit::{replay_audit_algorithm_statistics, verify_audit_package};
 use rcount_io::{read_package_with_reader, PackageReader};
 use serde::Deserialize;
 use serde_json::{json, Value};
@@ -242,7 +242,10 @@ fn report(input: &str) -> Result<Value, Value> {
             ));
         }
     }
-    let verification = verify_package_with_reader(&files, root);
+    let verification = verify_audit_package(&rcount_io::PackageDirectory {
+        reader: &files,
+        dir: root,
+    });
     let verification_json =
         serde_json::to_string_pretty(&verification).map_err(|error| diagnostic("error", error))?;
     let replay = match read_package_with_reader(&files, root) {

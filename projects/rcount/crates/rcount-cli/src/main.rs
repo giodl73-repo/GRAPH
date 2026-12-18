@@ -1,7 +1,7 @@
 use anyhow::{Context, Result};
 use clap::{Parser, Subcommand, ValueEnum};
 use rcount_audit::{
-    replay_audit_algorithm_statistics, verify_package_dir, write_verification_transcript,
+    replay_audit_algorithm_statistics, verify_audit_package, write_verification_transcript,
     AlgorithmReplayStatus, VerificationStatus,
 };
 use rcount_core::CountStatus;
@@ -10,6 +10,7 @@ use rcount_io::{
     import_nist_cdf_json, import_ri_2024_rep28_ballot_polling_audit, import_statement_csv,
     read_package_dir, ri_2024_rep28_manifest, synthetic_summary_basic_manifest,
     write_nist_cdf_package_dir, write_ri_2024_rep28_package_dir, write_statement_csv_package_dir,
+    FileSystemReader, PackageDirectory,
 };
 use rplan_io::{read_rctx_str, read_rplan_str};
 use std::path::PathBuf;
@@ -119,7 +120,10 @@ fn run() -> Result<i32> {
 }
 
 fn run_verify(args: VerifyArgs) -> Result<i32> {
-    let transcript = verify_package_dir(&args.package_dir);
+    let transcript = verify_audit_package(&PackageDirectory {
+        reader: &FileSystemReader,
+        dir: &args.package_dir,
+    });
     if args.write_transcript {
         write_verification_transcript(&args.package_dir, &transcript).with_context(|| {
             format!(

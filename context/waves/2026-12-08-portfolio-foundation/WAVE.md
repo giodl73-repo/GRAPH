@@ -329,3 +329,17 @@ All 279 Rust tests passed with Rust 1.95.0 and
 `cargo test --locked --offline --manifest-path projects/rcount/Cargo.toml --workspace --all-targets`.
 The foundation verifier matched 820 protected entries. BICK still reports
 audit to core, audit to I/O, and district to core. Hosted checks are pending.
+
+## RCOUNT audit package source
+
+On GRAPH base 866d4a9, the audit verifier consumes the decoded package
+and source verification through AuditPackageSource. The CLI and browser
+still use the same package codec and source hashing through PackageDirectory.
+Rust callers of the removed path and storage convenience functions can
+compose PackageDirectory with verify_audit_package and use the existing
+transcript writer separately.
+
+Locked offline Rust 1.95.0 all-target validation passed 279 native tests
+and 12 browser-adapter tests. All 820 foundation entries matched and the
+original audit unit test module is byte-identical. BICK reports two
+remaining edges, both to rcount-core. Hosted workbench replay is pending.
