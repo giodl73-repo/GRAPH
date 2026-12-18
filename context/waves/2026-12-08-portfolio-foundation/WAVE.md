@@ -287,3 +287,14 @@ crate uses the manifest and reader types directly from the contract.
 
 The locked audit and I/O packages passed 102 tests, and the locked browser
 workbench passed its wasm32-unknown-unknown check.
+
+## RCOUNT workspace role review
+
+Declare the RCOUNT CLI and browser package as entry points. Audit and
+district aggregation own implementations. The browser workspace passes
+BICK enforcement. The native workspace now has a role for every package,
+with four remaining implementation-to-implementation dependencies from
+audit and district aggregation to core and I/O.
+
+Locked Cargo metadata passed in both workspaces. The native foundation
+and the exact RCOUNT Pages source allowlist both passed.
