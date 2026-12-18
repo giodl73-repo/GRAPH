@@ -47,7 +47,7 @@ records the task and failure recovery replay, including the tested revision.
 At base `97f4416e798cb18c4ebaae17ded67daff19baed9`, the root README links
 RLINE, RPLAN, and RCOUNT to their public examples. Loaded **Blocked edge**
 and ran **Inspect graph** in the public RLINE workbench. The native result
-rendered a dashed South–West edge and an isolated node. The screenshot
+rendered a dashed Southâ€“West edge and an isolated node. The screenshot
 records the browser output for that example.
 
 ## CHARTER workbench acceptance pilot
@@ -198,3 +198,17 @@ separate concurrency groups. Pages deployment runs from main only.
 Local YAML parsing verified matching push and pull-request path filters,
 all three build targets, and the release condition. The hosted pull-request
 matrix qualifies the workflow change.
+
+## RLINE BICK enforcement
+
+On the GRAPH RPLAN-role checkpoint, the RLINE manifest and facility schema
+are contracts. RHIST's schema, canonical hashing and package validation
+form the lineage contract used by the I/O implementation. The graph,
+optimization, statistics and math kernels are kits. Their generic traits
+stay with the algorithms they parameterize. The CLIs and browser adapter
+declare binary roles.
+
+BICK enforcement passed for the native workspace and browser adapter.
+Locked offline Rust 1.95.0 workspace and all-feature adapter tests passed.
+The adapter retains the reviewed graph path and mixed-target advisories.
+The Pages source path check includes the approved manifest edits.

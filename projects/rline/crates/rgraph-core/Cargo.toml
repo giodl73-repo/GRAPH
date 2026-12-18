@@ -13,3 +13,5 @@ thiserror.workspace = true
 ropt-core = { path = "../ropt-core" }
 rstat-core = { path = "../rstat-core" }
 
+[package.metadata.bick]
+role = "kit"
