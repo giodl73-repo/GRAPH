@@ -1,3 +1,4 @@
+use rcount_contract::package::{PackageReader, RcountManifest};
 use rcount_core::{
     package_content_hash, verify_canvass_correction_event, verify_jurisdiction_total,
     verify_package, AuditAlgorithmDecision, AuditAlgorithmRun, EquationPass, RationalValue,
@@ -8,8 +9,7 @@ use rcount_core::{
     SOBA_OBSERVABLE_BALLOT_AUDIT_METHOD_ID, STRATIFIED_HYBRID_RLA_METHOD_ID,
 };
 use rcount_io::{
-    read_package_with_reader, verify_source_index_with_reader, FileSystemReader, PackageReader,
-    RcountIoError, RcountManifest,
+    read_package_with_reader, verify_source_index_with_reader, FileSystemReader, RcountIoError,
 };
 use rcount_stats::{
     replay_bravo_ballot_polling, replay_fixed_bet_bounded_mean_martingale,
