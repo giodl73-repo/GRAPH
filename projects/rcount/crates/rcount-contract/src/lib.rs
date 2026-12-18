@@ -1,5 +1,13 @@
 use serde::{Deserialize, Serialize};
 
+pub const SOURCE_HASH_PREFIX: &[u8] = b"RCOUNT_SOURCE_V1\0";
+
+pub const RCOUNT_VERSION: &str = "0.1-draft";
+
+pub const MINERVA_BALLOT_POLLING_METHOD_ID: &str = "minerva-ballot-polling-v1";
+
+pub const ATHENA_BALLOT_POLLING_METHOD_ID: &str = "athena-ballot-polling-v1";
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum SelectionKind {
@@ -521,4 +529,7 @@ pub struct VerificationReport {
     pub failed: Vec<String>,
 }
 
+mod error;
 pub mod hash;
+
+pub use error::RcountCoreError;

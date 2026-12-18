@@ -1,11 +1,13 @@
-use rcount_core::{
-    package_content_hash, verify_jurisdiction_total, verify_package, AuditAlgorithmDecision,
-    AuditAlgorithmRun, AuditAssertion, AuditAssertionKind, AuditSamplingMode, BatchKind,
-    BatchManifest, Contest, CountStatus, RcountPackage, ReportingUnit, ReportingUnitKind,
-    Selection, SelectionKind, SelectionTotal, StatusEvent, Summary,
-    ATHENA_BALLOT_POLLING_METHOD_ID, MINERVA_BALLOT_POLLING_METHOD_ID, RCOUNT_VERSION,
+use rcount_contract::hash::package_content_hash;
+use rcount_contract::{
+    AuditAlgorithmDecision, AuditAlgorithmRun, AuditAssertion, AuditAssertionKind,
+    AuditSamplingMode, BatchKind, BatchManifest, Contest, CountStatus, RcountPackage,
+    ReportingUnit, ReportingUnitKind, Selection, SelectionKind, SelectionTotal, StatusEvent,
+    Summary, ATHENA_BALLOT_POLLING_METHOD_ID, MINERVA_BALLOT_POLLING_METHOD_ID, RCOUNT_VERSION,
     SOURCE_HASH_PREFIX,
 };
+#[cfg(test)]
+use rcount_core::{verify_jurisdiction_total, verify_package};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use sha2::{Digest, Sha256};
@@ -18,7 +20,7 @@ use thiserror::Error;
 #[derive(Debug, Error)]
 pub enum RcountIoError {
     #[error("core error: {0}")]
-    Core(#[from] rcount_core::RcountCoreError),
+    Core(#[from] rcount_contract::RcountCoreError),
     #[error("json error: {0}")]
     Json(#[from] serde_json::Error),
     #[error("csv error: {0}")]
@@ -462,7 +464,8 @@ pub fn source_file_hash(path: &Path) -> Result<String, RcountIoError> {
     Ok(source_bytes_hash(&fs::read(path)?))
 }
 
-pub fn verify_summary_basic_dir(dir: &Path) -> Result<(), RcountIoError> {
+#[cfg(test)]
+fn verify_summary_basic_dir(dir: &Path) -> Result<(), RcountIoError> {
     let (_, package) = read_package_dir(dir)?;
     verify_package(&package)?;
     verify_jurisdiction_total("syn-2024-mayor", "syn:jurisdiction:SYN", &package.summaries)?;
@@ -1335,7 +1338,7 @@ fn ri_ballot_polling_algorithm_runs(
             assertion_id: "assertion:ri-2024-rep28-top-two".to_string(),
             kind: AuditAssertionKind::PluralityWinnerLoser,
             assorter_id: "minerva-ballot-polling-top-two-v1".to_string(),
-            assorter_upper_bound: rcount_core::RationalValue {
+            assorter_upper_bound: rcount_contract::RationalValue {
                 numerator: 1,
                 denominator: 1,
             },
