@@ -4,12 +4,12 @@
     {
       "path": "Cargo.lock",
       "segment": "whole",
-      "sha256": "bf50c1fe480550d33f3c2ecc8e71b38a84c87793236e7f44d16a1c296e11ab87"
+      "sha256": "c355c29bd171c27b058bae271c79e754aa375df9c72293559ad94d5972d60b5a"
     },
     {
       "path": "Cargo.toml",
       "segment": "whole",
-      "sha256": "2d0ab79ed0ec71686261641830e08a966c347e71e7d79cf435bf61f882ef42fb"
+      "sha256": "e3301f6254256bffc64f54694e303fcc3748f49fb98a4aa65bb7084f79531f61"
     },
     {
       "path": "crates/rcount-audit/Cargo.toml",

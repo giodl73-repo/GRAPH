@@ -225,3 +225,13 @@ The checker verified all 811 protected entries. Core and bridge tests
 passed (74 tests), and the browser workbench passed 12 tests. BICK reports
 no disallowed normal dependencies for core or bridge. Other RCOUNT crate
 boundaries remain under review.
+
+
+## RCOUNT consumes the reviewed GRAPH RLINE and RPLAN revision
+
+The RCOUNT ledger-contract candidate updates rctx-core, rhist-core,
+rplan-core, and rplan-io to the merged GRAPH revision b1cbc7c. The old
+RLINE and RPLAN pins were 7a612a3 and e63b5a8. The lockfile changes only
+the four resolved source identifiers. Verified all 811 foundation
+entries with the new lock and manifest. All 279 locked offline native
+workspace tests passed with Rust 1.95.0.
