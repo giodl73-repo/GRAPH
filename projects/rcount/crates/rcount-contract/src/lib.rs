@@ -543,6 +543,7 @@ pub struct VerificationReport {
 }
 
 pub mod audit_transcript;
+pub mod district_transcript;
 mod error;
 pub mod hash;
 pub mod package;
