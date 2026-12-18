@@ -47,7 +47,7 @@ records the task and failure recovery replay, including the tested revision.
 At base `97f4416e798cb18c4ebaae17ded67daff19baed9`, the root README links
 RLINE, RPLAN, and RCOUNT to their public examples. Loaded **Blocked edge**
 and ran **Inspect graph** in the public RLINE workbench. The native result
-rendered a dashed South–West edge and an isolated node. The screenshot
+rendered a dashed Southâ€“West edge and an isolated node. The screenshot
 records the browser output for that example.
 
 ## CHARTER workbench acceptance pilot
@@ -173,6 +173,31 @@ Pages accepts the exact reviewed path deltas from the original import pins
 for RPLAN, RLINE, and RCOUNT. The comparison matched all three staged
 trees. Hosted workbench builds and deployment remain pending.
 
+
+## RPLAN foundation qualification after the BICK merge
+
+GRAPH run 50196655288 passed RLINE and RCOUNT and stopped RPLAN at the
+archived audit manifest hash. Record eight exact reviewed file hashes from
+3322994 alongside the archive hashes, covering the prior audit boundary
+refactor and the role declarations. The verifier checks the reviewed
+files and preserves the archived checks for all other entries.
+
+Local verification passed in the checkout and an isolated copy. Changes
+to a reviewed manifest, the extracted document source, and the archived
+license each failed verification. Pages staging includes the two
+qualification files. The hosted replay is pending.
+
+
+## Workbench validation before merge
+
+On GRAPH base c7b938b, changes to workbenches and staging run the existing
+build matrix on pull requests to main. Build jobs use read-only contents
+permissions and do not keep checkout credentials. Pull-request runs have
+separate concurrency groups. Pages deployment runs from main only.
+
+Local YAML parsing verified matching push and pull-request path filters,
+all three build targets, and the release condition. The hosted pull-request
+matrix qualifies the workflow change.
 
 ## RLINE BICK enforcement
 
