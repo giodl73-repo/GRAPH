@@ -242,10 +242,13 @@ fn report(input: &str) -> Result<Value, Value> {
             ));
         }
     }
-    let verification = verify_audit_package(&rcount_io::PackageDirectory {
-        reader: &files,
-        dir: root,
-    });
+    let verification = verify_audit_package(
+        &rcount_io::PackageDirectory {
+            reader: &files,
+            dir: root,
+        },
+        &rcount_core::StandardLedgerValidator,
+    );
     let verification_json =
         serde_json::to_string_pretty(&verification).map_err(|error| diagnostic("error", error))?;
     let replay = match read_package_with_reader(&files, root) {

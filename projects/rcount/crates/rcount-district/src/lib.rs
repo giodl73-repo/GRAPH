@@ -1,10 +1,10 @@
 use rcount_contract::hash::package_content_hash;
+use rcount_contract::package::LedgerValidator;
 use rcount_contract::{
     Contest, CountStatus, LineageKind, RcountCoreError, RcountPackage, RctxReference,
     ReportingUnit, ReportingUnitKind, ReportingUnitLineage, Selection, SelectionKind,
     SelectionTotal, Summary, RCOUNT_VERSION,
 };
-use rcount_core::{verify_jurisdiction_total, verify_lineage_conservation, verify_package};
 use rplan_core::{CanonicalOrder, DistrictPlan, PlanUnitIndex, RplanContext, UnitKind};
 use rplan_io::{RplanDocument, RplanMetadataV02, RplanProvenance};
 use serde::{Deserialize, Serialize};
@@ -198,20 +198,22 @@ pub fn synthetic_stale_plan_multi_election_harness(
 }
 
 pub fn verify_synthetic_multi_election_harness(
+    validator: &impl LedgerValidator,
     harness: &SyntheticMultiElectionHarness,
 ) -> Result<SyntheticMultiElectionTranscript, RcountDistrictError> {
     let mut cycle_checks = Vec::new();
     let mut district_aggregations = Vec::new();
 
     for cycle in &harness.cycles {
-        verify_package(&cycle.package)?;
-        verify_jurisdiction_total(
+        validator.verify_package(&cycle.package)?;
+        validator.verify_jurisdiction_total(
             &harness.contest_id,
             "syn:jurisdiction:SYN",
             &cycle.package.summaries,
         )?;
-        verify_lineage_conservation(&cycle.package)?;
+        validator.verify_lineage_conservation(&cycle.package)?;
         let aggregation = aggregate_package_districts(
+            validator,
             &cycle.package,
             &cycle.plan.plan,
             None,
@@ -242,6 +244,7 @@ pub fn verify_synthetic_multi_election_harness(
 }
 
 pub fn aggregate_package_districts(
+    validator: &impl LedgerValidator,
     package: &RcountPackage,
     plan: &DistrictPlan,
     context: Option<&RplanContext>,
@@ -249,7 +252,7 @@ pub fn aggregate_package_districts(
     contest_id: &str,
     status: CountStatus,
 ) -> Result<DistrictAggregationTranscript, RcountDistrictError> {
-    verify_package(package)?;
+    validator.verify_package(package)?;
     plan.validate()?;
     validate_context_matches_plan(plan, context)?;
     let contest = package
@@ -1129,6 +1132,7 @@ mod tests {
         let package = synthetic_summary_basic_package();
         let plan_doc = synthetic_summary_basic_rplan_document().unwrap();
         let transcript = aggregate_package_districts(
+            &rcount_core::StandardLedgerValidator,
             &package,
             &plan_doc.plan,
             None,
@@ -1166,6 +1170,7 @@ mod tests {
         }];
 
         let transcript = aggregate_package_districts(
+            &rcount_core::StandardLedgerValidator,
             &package,
             &plan_doc.plan,
             Some(&context),
@@ -1206,6 +1211,7 @@ mod tests {
         }];
 
         let transcript = aggregate_package_districts(
+            &rcount_core::StandardLedgerValidator,
             &package,
             &plan_doc.plan,
             Some(&context),
@@ -1242,6 +1248,7 @@ mod tests {
         let context = synthetic_summary_basic_context(&plan_doc.plan).unwrap();
 
         let transcript = aggregate_package_districts(
+            &rcount_core::StandardLedgerValidator,
             &package,
             &plan_doc.plan,
             Some(&context),
@@ -1277,6 +1284,7 @@ mod tests {
         let package = synthetic_summary_basic_package();
 
         let transcript = aggregate_package_districts(
+            &rcount_core::StandardLedgerValidator,
             &package,
             &plan_doc.plan,
             Some(&context),
@@ -1320,6 +1328,7 @@ mod tests {
         }];
 
         let err = aggregate_package_districts(
+            &rcount_core::StandardLedgerValidator,
             &package,
             &plan_doc.plan,
             Some(&context),
@@ -1338,7 +1347,11 @@ mod tests {
     #[test]
     fn verifies_multi_election_harness_across_lineage_and_districts() {
         let harness = synthetic_multi_election_harness().unwrap();
-        let transcript = verify_synthetic_multi_election_harness(&harness).unwrap();
+        let transcript = verify_synthetic_multi_election_harness(
+            &rcount_core::StandardLedgerValidator,
+            &harness,
+        )
+        .unwrap();
 
         assert_eq!(transcript.cycle_count, 3);
         assert_eq!(transcript.district_aggregations.len(), 3);
@@ -1356,7 +1369,11 @@ mod tests {
     #[test]
     fn rejects_multi_election_harness_with_bad_lineage() {
         let harness = synthetic_bad_lineage_multi_election_harness().unwrap();
-        let err = verify_synthetic_multi_election_harness(&harness).unwrap_err();
+        let err = verify_synthetic_multi_election_harness(
+            &rcount_core::StandardLedgerValidator,
+            &harness,
+        )
+        .unwrap_err();
         assert!(matches!(
             err,
             RcountDistrictError::Core(RcountCoreError::MissingCurrentLineageUnit { .. })
@@ -1366,7 +1383,11 @@ mod tests {
     #[test]
     fn rejects_multi_election_harness_with_stale_plan_unit() {
         let harness = synthetic_stale_plan_multi_election_harness().unwrap();
-        let err = verify_synthetic_multi_election_harness(&harness).unwrap_err();
+        let err = verify_synthetic_multi_election_harness(
+            &rcount_core::StandardLedgerValidator,
+            &harness,
+        )
+        .unwrap_err();
         assert!(matches!(
             err,
             RcountDistrictError::MissingPlanUnitSummary {

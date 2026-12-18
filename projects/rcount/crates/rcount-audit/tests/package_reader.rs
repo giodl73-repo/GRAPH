@@ -12,7 +12,10 @@ fn verify_package_with_reader(
     reader: &impl PackageReader,
     dir: &Path,
 ) -> rcount_audit::VerificationTranscript {
-    verify_audit_package(&PackageDirectory { reader, dir })
+    verify_audit_package(
+        &PackageDirectory { reader, dir },
+        &rcount_core::StandardLedgerValidator,
+    )
 }
 
 struct MemoryReader(BTreeMap<PathBuf, Vec<u8>>);

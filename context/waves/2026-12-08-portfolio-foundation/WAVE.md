@@ -343,3 +343,17 @@ Locked offline Rust 1.95.0 all-target validation passed 279 native tests
 and 12 browser-adapter tests. All 820 foundation entries matched and the
 original audit unit test module is byte-identical. BICK reports two
 remaining edges, both to rcount-core. Hosted workbench replay is pending.
+
+## RCOUNT ledger validation contract
+
+Audit and district aggregation now consume ledger validation through the
+contract. The CLI, browser and examples provide StandardLedgerValidator
+from rcount-core. The existing core functions still own every validation
+equation and preserve their public signatures. Rust callers of audit and
+district aggregation now supply a validator.
+
+Both native RCOUNT and the browser adapter passed BICK enforcement on this
+stack. Locked offline Rust 1.95.0 all-target tests passed with 279 native
+and 12 browser-adapter tests. All 820 foundation entries matched. The
+original core and audit test modules remain byte-identical. Hosted
+workbench replay is pending.

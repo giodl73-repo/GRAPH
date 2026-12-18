@@ -85,6 +85,28 @@ pub trait AuditPackageSource {
     fn verify_source_index(&self) -> Result<Vec<SourceCheck>, Self::Error>;
 }
 
+/// Ledger validation required by audit and district aggregation.
+pub trait LedgerValidator {
+    fn verify_package(
+        &self,
+        package: &crate::RcountPackage,
+    ) -> Result<crate::VerificationReport, crate::RcountCoreError>;
+    fn verify_jurisdiction_total(
+        &self,
+        contest_id: &str,
+        reporting_unit_id: &str,
+        summaries: &[crate::Summary],
+    ) -> Result<Vec<crate::EquationPass>, crate::RcountCoreError>;
+    fn verify_canvass_correction_event(
+        &self,
+        package: &crate::RcountPackage,
+    ) -> Result<crate::EquationPass, crate::RcountCoreError>;
+    fn verify_lineage_conservation(
+        &self,
+        package: &crate::RcountPackage,
+    ) -> Result<Vec<crate::EquationPass>, crate::RcountCoreError>;
+}
+
 /// Read-only package storage. Implementations must return original file bytes.
 /// Path interpretation belongs to the backend; browser adapters should admit only
 /// canonical package-relative paths before calling the verifier.
