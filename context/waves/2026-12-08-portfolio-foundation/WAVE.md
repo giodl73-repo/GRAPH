@@ -172,3 +172,17 @@ browser tests.
 Pages accepts the exact reviewed path deltas from the original import pins
 for RPLAN, RLINE, and RCOUNT. The comparison matched all three staged
 trees. Hosted workbench builds and deployment remain pending.
+
+
+## RPLAN foundation qualification after the BICK merge
+
+GRAPH run 50196655288 passed RLINE and RCOUNT and stopped RPLAN at the
+archived audit manifest hash. Record eight exact reviewed file hashes from
+3322994 alongside the archive hashes, covering the prior audit boundary
+refactor and the role declarations. The verifier checks the reviewed
+files and preserves the archived checks for all other entries.
+
+Local verification passed in the checkout and an isolated copy. Changes
+to a reviewed manifest, the extracted document source, and the archived
+license each failed verification. Pages staging includes the two
+qualification files. The hosted replay is pending.
