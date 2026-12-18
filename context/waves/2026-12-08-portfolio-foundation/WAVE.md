@@ -172,3 +172,17 @@ browser tests.
 Pages accepts the exact reviewed path deltas from the original import pins
 for RPLAN, RLINE, and RCOUNT. The comparison matched all three staged
 trees. Hosted workbench builds and deployment remain pending.
+
+
+## RCOUNT ledger contract in GRAPH
+
+On GRAPH base 3322994, rcount-contract owns the ledger and evidence types.
+The core verifier re-exports the types. The RHIST adapter uses the contract
+in production and the verifier only for test fixtures. The foundation
+checker reconstructs the old declaration placement and the old bridge
+import when comparing them with the archived source hashes.
+
+The checker verified all 811 protected entries. Core and bridge tests
+passed (74 tests), and the browser workbench passed 12 tests. BICK reports
+no disallowed normal dependencies for core or bridge. Other RCOUNT crate
+boundaries remain under review.
