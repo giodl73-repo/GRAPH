@@ -248,3 +248,17 @@ separately. The archived test bytes match the new tree. All 815
 foundation entries and the shared native/browser dependency versions
 verified. Locked offline validation passed 279 native workspace tests
 and 12 browser adapter tests. Hosted release replay remains pending.
+
+## RCOUNT fixture verification at the entry point
+
+On the canonical-hash checkpoint bdb9cbd, rcount-contract owns the
+shared error and hash encoding. rcount-core re-exports the existing
+types and functions. Package I/O now depends on the ledger contract
+in production and uses verification only in tests. The summary-basic
+example reads the written package and invokes both checks explicitly,
+replacing the fixture-only I/O helper.
+
+BICK confirms the production verifier edge is gone. The original
+core and I/O test modules remain byte-identical and all 817 foundation
+entries pass. The native and browser locks retain their resolved
+dependency versions. Hosted release replay remains pending.
