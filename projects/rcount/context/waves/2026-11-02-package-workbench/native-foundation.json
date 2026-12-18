@@ -29,12 +29,12 @@
     {
       "path": "crates/rcount-cli/Cargo.toml",
       "segment": "whole",
-      "sha256": "84047b60a299fe605bb888a4aeef9e010f3b2e1769c4c7b80b96d90eb1cb003c"
+      "sha256": "f5d99786d66af583ffbbdf9fd04a1590bf7b336b8ef37e5975a5aac69e799c01"
     },
     {
       "path": "crates/rcount-cli/src/main.rs",
       "segment": "whole",
-      "sha256": "6505b5e337d418a11e005c29084aa34fcc86a471548183d31db4ac69fe7bd3d3"
+      "sha256": "6459fe32d743415b467f0e868c5acba7d01ee52fb5526ca7349c2f55b2aaa778"
     },
     {
       "path": "crates/rcount-cli/tests/verify_cli.rs",
@@ -99,7 +99,7 @@
     {
       "path": "crates/rcount-district/Cargo.toml",
       "segment": "whole",
-      "sha256": "14523763bf68cc0d4f4909a4513d24f5215ae11c15fbbf3a4ea3338c3b970b9c"
+      "sha256": "6280a606103c68954a27048d7f3c25456e2441b49c21bfb8bfb06709d687b776"
     },
     {
       "path": "crates/rcount-district/examples/district_aggregation_rplan.rs",
@@ -119,7 +119,7 @@
     {
       "path": "crates/rcount-district/src/lib.rs",
       "segment": "whole",
-      "sha256": "5343821487b5e7a636203a6a2382c21ed5a249a43bead5e9c1d205d345b216eb"
+      "sha256": "a4a3e9a67ad5695ee3d0efdbd01861ac6039c9970aad37e163cc3801fac60b66"
     },
     {
       "path": "crates/rcount-io/Cargo.toml",

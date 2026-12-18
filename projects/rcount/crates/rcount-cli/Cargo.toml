@@ -18,11 +18,11 @@ rcount-io = { path = "../rcount-io" }
 clap.workspace = true
 serde_json.workspace = true
 anyhow.workspace = true
+rplan-io.workspace = true
 
 [dev-dependencies]
 rctx-core.workspace = true
 rplan-core.workspace = true
-rplan-io.workspace = true
 tempfile.workspace = true
 
 [package.metadata.bick]
