@@ -8,20 +8,8 @@ pub const PROOF_HASH_PREFIX: &[u8] = b"RCOUNT_PROOF_V1\0";
 pub const RLA_MANIFEST_HASH_PREFIX: &[u8] = b"RCOUNT_RLA_MANIFEST_V1\0";
 pub const RLA_SAMPLE_PREFIX: &[u8] = b"RCOUNT_RLA_SAMPLE_V1\0";
 pub const RLA_SAMPLING_ALGORITHM_ID: &str = "rcount-sha256-modulo-v1";
-pub const COLORADO_RLA_METHOD_ID: &str = "colorado-rule-25-comparison-v1";
-pub const CALIFORNIA_RLA_METHOD_ID: &str = "california-public-rla-v1";
 pub const CALIFORNIA_BALLOT_MANIFEST_FORMAT_ID: &str =
     "ca-post-election-rla-ballot-manifest-2019-10-15";
-pub const BRAVO_BALLOT_POLLING_METHOD_ID: &str = "bravo-ballot-polling-v1";
-pub const KAPLAN_MARKOV_COMPARISON_METHOD_ID: &str = "kaplan-markov-comparison-v1";
-pub const ALPHA_MARTINGALE_METHOD_ID: &str = "alpha-martingale-v1";
-pub const SHANGRLA_ASSORTER_METHOD_ID: &str = "shangrla-assorter-v1";
-pub const STRATIFIED_HYBRID_RLA_METHOD_ID: &str = "stratified-hybrid-rla-v1";
-pub const BATCH_COMPARISON_METHOD_ID: &str = "batch-comparison-v1";
-pub const RAIRE_IRV_METHOD_ID: &str = "raire-irv-v1";
-pub const AWAIRE_IRV_METHOD_ID: &str = "awaire-irv-v1";
-pub const BAYESIAN_TABULATION_AUDIT_METHOD_ID: &str = "bayesian-tabulation-audit-v1";
-pub const SOBA_OBSERVABLE_BALLOT_AUDIT_METHOD_ID: &str = "soba-observable-ballot-audit-v1";
 pub const SYN_RCTX_L0_PACKAGE_HASH: &str =
     "sha256:bf552e9d9753d3376155ca9c4b21db6b1930e37919a58bcb9096cd563653d532";
 pub const SYN_RCTX_L0_CONTEXT_HASH: &str =

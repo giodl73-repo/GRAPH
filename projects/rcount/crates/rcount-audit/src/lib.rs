@@ -1,13 +1,14 @@
+use rcount_contract::hash::package_content_hash;
 use rcount_contract::package::{PackageReader, RcountManifest};
-use rcount_core::{
-    package_content_hash, verify_canvass_correction_event, verify_jurisdiction_total,
-    verify_package, AuditAlgorithmDecision, AuditAlgorithmRun, EquationPass, RationalValue,
-    RcountCoreError, RcountPackage, ReportingUnitKind, StatusEventType, ALPHA_MARTINGALE_METHOD_ID,
+use rcount_contract::{
+    AuditAlgorithmDecision, AuditAlgorithmRun, EquationPass, RationalValue, RcountCoreError,
+    RcountPackage, ReportingUnitKind, StatusEventType, ALPHA_MARTINGALE_METHOD_ID,
     ATHENA_BALLOT_POLLING_METHOD_ID, AWAIRE_IRV_METHOD_ID, BATCH_COMPARISON_METHOD_ID,
     BAYESIAN_TABULATION_AUDIT_METHOD_ID, BRAVO_BALLOT_POLLING_METHOD_ID,
     KAPLAN_MARKOV_COMPARISON_METHOD_ID, MINERVA_BALLOT_POLLING_METHOD_ID, RAIRE_IRV_METHOD_ID,
     SOBA_OBSERVABLE_BALLOT_AUDIT_METHOD_ID, STRATIFIED_HYBRID_RLA_METHOD_ID,
 };
+use rcount_core::{verify_canvass_correction_event, verify_jurisdiction_total, verify_package};
 use rcount_io::{
     read_package_with_reader, verify_source_index_with_reader, FileSystemReader, RcountIoError,
 };
@@ -27,7 +28,7 @@ pub enum RcountAuditError {
     #[error("io error: {0}")]
     Io(#[from] RcountIoError),
     #[error("core error: {0}")]
-    Core(#[from] rcount_core::RcountCoreError),
+    Core(#[from] RcountCoreError),
     #[error("json error: {0}")]
     Json(#[from] serde_json::Error),
     #[error("filesystem error: {0}")]

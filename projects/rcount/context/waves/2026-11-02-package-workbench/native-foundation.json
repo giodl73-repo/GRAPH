@@ -64,7 +64,7 @@
     {
       "path": "crates/rcount-contract/src/lib.rs",
       "segment": "whole",
-      "sha256": "0f40894d984fb082b1b6a758ae778b7a5445b7c4f833776fe665ab06128c2d47"
+      "sha256": "36d677ca285e3c9ec5c35dcaf70e5cd633c036fe8356ed424931ded49bfb7adc"
     },
     {
       "path": "crates/rcount-contract/src/package.rs",
@@ -79,7 +79,7 @@
     {
       "path": "crates/rcount-core/src/lib.rs",
       "segment": "sampler-width-portability",
-      "sha256": "01cf9fa6c8d3762264f7739a660b2c3da19abac006dcd68706970e6b60610ab9"
+      "sha256": "87bd0c5956a8cbb7e21e262cfb458cc8364e6d6639c1e37dd68cc2724ca480b2"
     },
     {
       "path": "crates/rcount-core/src/lib.rs",
