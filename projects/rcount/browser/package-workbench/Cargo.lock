@@ -181,7 +181,6 @@ name = "rcount-audit"
 version = "0.1.0"
 dependencies = [
  "rcount-contract",
- "rcount-core",
  "rcount-stats",
  "serde_json",
  "thiserror",

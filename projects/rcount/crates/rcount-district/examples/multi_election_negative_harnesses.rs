@@ -42,10 +42,11 @@ fn write_harness_case(
         )?;
     }
 
-    let failure = verify_synthetic_multi_election_harness(harness)
-        .err()
-        .map(|err| err.to_string())
-        .unwrap_or_else(|| "expected synthetic negative harness to fail".to_string());
+    let failure =
+        verify_synthetic_multi_election_harness(&rcount_core::StandardLedgerValidator, harness)
+            .err()
+            .map(|err| err.to_string())
+            .unwrap_or_else(|| "expected synthetic negative harness to fail".to_string());
     std::fs::write(
         case_dir.join("expected-failure.json"),
         serde_json::to_vec_pretty(&serde_json::json!({

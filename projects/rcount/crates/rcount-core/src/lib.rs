@@ -24,6 +24,41 @@ pub use rcount_contract::hash::{
 };
 pub use rcount_contract::*;
 
+/// The standard RCOUNT ledger validation implementation.
+pub struct StandardLedgerValidator;
+
+impl rcount_contract::package::LedgerValidator for StandardLedgerValidator {
+    fn verify_package(
+        &self,
+        package: &RcountPackage,
+    ) -> Result<VerificationReport, RcountCoreError> {
+        verify_package(package)
+    }
+
+    fn verify_jurisdiction_total(
+        &self,
+        contest_id: &str,
+        reporting_unit_id: &str,
+        summaries: &[Summary],
+    ) -> Result<Vec<EquationPass>, RcountCoreError> {
+        verify_jurisdiction_total(contest_id, reporting_unit_id, summaries)
+    }
+
+    fn verify_canvass_correction_event(
+        &self,
+        package: &RcountPackage,
+    ) -> Result<EquationPass, RcountCoreError> {
+        verify_canvass_correction_event(package)
+    }
+
+    fn verify_lineage_conservation(
+        &self,
+        package: &RcountPackage,
+    ) -> Result<Vec<EquationPass>, RcountCoreError> {
+        verify_lineage_conservation(package)
+    }
+}
+
 pub fn verify_package(package: &RcountPackage) -> Result<VerificationReport, RcountCoreError> {
     let contests: BTreeMap<&str, &Contest> = package
         .contests
