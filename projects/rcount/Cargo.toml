@@ -1,5 +1,6 @@
 [workspace]
 members = [
+    "crates/rcount-contract",
     "crates/rcount-core",
     "crates/rcount-stats",
     "crates/rcount-io",
