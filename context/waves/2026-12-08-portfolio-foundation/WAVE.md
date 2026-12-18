@@ -262,3 +262,17 @@ BICK confirms the production verifier edge is gone. The original
 core and I/O test modules remain byte-identical and all 817 foundation
 entries pass. The native and browser locks retain their resolved
 dependency versions. Hosted release replay remains pending.
+
+## RCOUNT audit transcript contract
+
+At GRAPH fbbdb03, native and browser verifiers shared audit transcript
+and replay records through rcount-audit. Move the version and serializable
+record definitions to rcount-contract. Keep their original rcount-audit
+imports available as re-exports. The records can now be read without
+linking the verifier or package reader.
+
+The moved definitions retain their fields and serialization attributes.
+All 51 locked audit tests passed, including filesystem and memory
+transcript equality across the golden packages. The browser workbench
+passed its locked wasm32-unknown-unknown check. The audit implementation
+still uses the core verifier and reader.

@@ -529,6 +529,7 @@ pub struct VerificationReport {
     pub failed: Vec<String>,
 }
 
+pub mod audit_transcript;
 mod error;
 pub mod hash;
 
