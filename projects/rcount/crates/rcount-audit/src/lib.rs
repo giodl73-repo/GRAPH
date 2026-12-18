@@ -1,5 +1,5 @@
-use rcount_contract::package::{PackageReader, RcountManifest};
 use rcount_contract::hash::package_content_hash;
+use rcount_contract::package::{PackageReader, RcountManifest};
 use rcount_contract::{
     AuditAlgorithmDecision, AuditAlgorithmRun, EquationPass, RationalValue, RcountCoreError,
     RcountPackage, ReportingUnitKind, StatusEventType, ALPHA_MARTINGALE_METHOD_ID,
@@ -8,9 +8,7 @@ use rcount_contract::{
     KAPLAN_MARKOV_COMPARISON_METHOD_ID, MINERVA_BALLOT_POLLING_METHOD_ID, RAIRE_IRV_METHOD_ID,
     SOBA_OBSERVABLE_BALLOT_AUDIT_METHOD_ID, STRATIFIED_HYBRID_RLA_METHOD_ID,
 };
-use rcount_core::{
-    verify_canvass_correction_event, verify_jurisdiction_total, verify_package,
-};
+use rcount_core::{verify_canvass_correction_event, verify_jurisdiction_total, verify_package};
 use rcount_io::{
     read_package_with_reader, verify_source_index_with_reader, FileSystemReader, RcountIoError,
 };
