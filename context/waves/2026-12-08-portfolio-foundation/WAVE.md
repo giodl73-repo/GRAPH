@@ -172,3 +172,18 @@ browser tests.
 Pages accepts the exact reviewed path deltas from the original import pins
 for RPLAN, RLINE, and RCOUNT. The comparison matched all three staged
 trees. Hosted workbench builds and deployment remain pending.
+
+
+## RLINE BICK enforcement
+
+On the GRAPH RPLAN-role checkpoint, the RLINE manifest and facility schema
+are contracts. RHIST's schema, canonical hashing and package validation
+form the lineage contract used by the I/O implementation. The graph,
+optimization, statistics and math kernels are kits. Their generic traits
+stay with the algorithms they parameterize. The CLIs and browser adapter
+declare binary roles.
+
+BICK enforcement passed for the native workspace and browser adapter.
+Locked offline Rust 1.95.0 workspace and all-feature adapter tests passed.
+The adapter retains the reviewed graph path and mixed-target advisories.
+The Pages source path check includes the approved manifest edits.
