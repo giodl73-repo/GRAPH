@@ -298,3 +298,15 @@ audit and district aggregation to core and I/O.
 
 Locked Cargo metadata passed in both workspaces. The native foundation
 and the exact RCOUNT Pages source allowlist both passed.
+
+## RCOUNT audit method identifiers
+
+At GRAPH 07a05ba, some wire-level method identifiers still lived in the
+core verifier. Move all twelve remaining method constants into the
+RCOUNT contract alongside the existing Minerva and Athena identifiers.
+Existing rcount-core imports still resolve through its contract re-export.
+Audit imports identifiers, record types, and hashes directly from the
+contract. It still uses the core verifier for validation behavior.
+
+All 279 locked workspace tests and the browser WASM check passed.
+The native foundation verifier matched all 819 protected entries.
