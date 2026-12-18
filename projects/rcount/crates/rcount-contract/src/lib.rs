@@ -532,5 +532,6 @@ pub struct VerificationReport {
 pub mod audit_transcript;
 mod error;
 pub mod hash;
+pub mod package;
 
 pub use error::RcountCoreError;

@@ -276,3 +276,14 @@ All 51 locked audit tests passed, including filesystem and memory
 transcript equality across the golden packages. The browser workbench
 passed its locked wasm32-unknown-unknown check. The audit implementation
 still uses the core verifier and reader.
+
+## RCOUNT package storage contract
+
+Move the package manifest, source index, hash summary, and read-only
+PackageReader interface from rcount-io into rcount-contract. Retain all
+existing rcount-io import paths as re-exports. The filesystem backend,
+decoding, and hash checks stay in the storage implementation. The audit
+crate uses the manifest and reader types directly from the contract.
+
+The locked audit and I/O packages passed 102 tests, and the locked browser
+workbench passed its wasm32-unknown-unknown check.
