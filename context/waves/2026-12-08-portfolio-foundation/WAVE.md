@@ -186,3 +186,15 @@ Local verification passed in the checkout and an isolated copy. Changes
 to a reviewed manifest, the extracted document source, and the archived
 license each failed verification. Pages staging includes the two
 qualification files. The hosted replay is pending.
+
+
+## Workbench validation before merge
+
+On GRAPH base c7b938b, changes to workbenches and staging run the existing
+build matrix on pull requests to main. Build jobs use read-only contents
+permissions and do not keep checkout credentials. Pull-request runs have
+separate concurrency groups. Pages deployment runs from main only.
+
+Local YAML parsing verified matching push and pull-request path filters,
+all three build targets, and the release condition. The hosted pull-request
+matrix qualifies the workflow change.
