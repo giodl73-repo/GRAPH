@@ -1,15 +1,13 @@
 use rayon::prelude::*;
 use serde::Serialize;
-use serde_json::{Map, Value};
+use serde_json::Value;
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
 use thiserror::Error;
 
 pub const RCOUNT_VERSION: &str = "0.1-draft";
 pub const SOURCE_HASH_PREFIX: &[u8] = b"RCOUNT_SOURCE_V1\0";
-pub const RECORD_HASH_PREFIX: &[u8] = b"RCOUNT_RECORD_V1\0";
 pub const FILE_HASH_PREFIX: &[u8] = b"RCOUNT_FILE_V1\0";
-pub const PACKAGE_HASH_PREFIX: &[u8] = b"RCOUNT_PACKAGE_V1\0";
 pub const EVENT_HASH_PREFIX: &[u8] = b"RCOUNT_EVENT_V1\0";
 pub const PROOF_HASH_PREFIX: &[u8] = b"RCOUNT_PROOF_V1\0";
 pub const RLA_MANIFEST_HASH_PREFIX: &[u8] = b"RCOUNT_RLA_MANIFEST_V1\0";
@@ -497,28 +495,22 @@ pub enum RcountCoreError {
     },
 }
 
+pub use rcount_contract::hash::{PACKAGE_HASH_PREFIX, RECORD_HASH_PREFIX};
 pub use rcount_contract::*;
 
 pub fn canonical_hash(prefix: &[u8], value: &Value) -> Result<String, RcountCoreError> {
-    let canonical = canonicalize_value(value);
-    let bytes = serde_json::to_vec(&canonical)
-        .map_err(|err| RcountCoreError::CanonicalJson(err.to_string()))?;
-    let mut h = Sha256::new();
-    h.update(prefix);
-    h.update(bytes);
-    Ok(format!("sha256:{:x}", h.finalize()))
+    rcount_contract::hash::canonical_hash(prefix, value)
+        .map_err(|err| RcountCoreError::CanonicalJson(err.to_string()))
 }
 
 pub fn record_hash<T: Serialize>(record: &T) -> Result<String, RcountCoreError> {
-    let value = serde_json::to_value(record)
-        .map_err(|err| RcountCoreError::CanonicalJson(err.to_string()))?;
-    canonical_hash(RECORD_HASH_PREFIX, &value)
+    rcount_contract::hash::record_hash(record)
+        .map_err(|err| RcountCoreError::CanonicalJson(err.to_string()))
 }
 
 pub fn package_content_hash(package: &RcountPackage) -> Result<String, RcountCoreError> {
-    let value = serde_json::to_value(package)
-        .map_err(|err| RcountCoreError::CanonicalJson(err.to_string()))?;
-    canonical_hash(PACKAGE_HASH_PREFIX, &value)
+    rcount_contract::hash::package_content_hash(package)
+        .map_err(|err| RcountCoreError::CanonicalJson(err.to_string()))
 }
 
 pub fn verify_package(package: &RcountPackage) -> Result<VerificationReport, RcountCoreError> {
@@ -3870,22 +3862,6 @@ fn cvr_residual_row(
         overvote: residual == "overvote",
         blank_contest: residual == "blank",
         source_refs: vec!["source:synthetic-summary-export".to_string()],
-    }
-}
-
-fn canonicalize_value(value: &Value) -> Value {
-    match value {
-        Value::Array(values) => Value::Array(values.iter().map(canonicalize_value).collect()),
-        Value::Object(map) => {
-            let mut sorted = Map::new();
-            let mut keys: Vec<_> = map.keys().collect();
-            keys.sort();
-            for key in keys {
-                sorted.insert(key.clone(), canonicalize_value(&map[key]));
-            }
-            Value::Object(sorted)
-        }
-        other => other.clone(),
     }
 }
 

@@ -4,7 +4,7 @@
     {
       "path": "Cargo.lock",
       "segment": "whole",
-      "sha256": "c355c29bd171c27b058bae271c79e754aa375df9c72293559ad94d5972d60b5a"
+      "sha256": "5fddbdd751ea7068c8a3b118dbf794d3e2c9ab0da2bd0cf6c996d74cc17bfeb7"
     },
     {
       "path": "Cargo.toml",
@@ -42,6 +42,21 @@
       "sha256": "6db2f0c8fffcdb19dfdef6712961513ed614a5216ccf81750f34be6840ca54ea"
     },
     {
+      "path": "crates/rcount-contract/Cargo.toml",
+      "segment": "whole",
+      "sha256": "fa6d9b0a06ccffe454ccdd6b695a5c1fe3b889382914c7b0e66ef22fd54ec94a"
+    },
+    {
+      "path": "crates/rcount-contract/src/hash.rs",
+      "segment": "whole",
+      "sha256": "fba2a31faff52a304aa10fad2fa96cf29cb5395b8b9072bb2f2457c3903fd6f6"
+    },
+    {
+      "path": "crates/rcount-contract/src/lib.rs",
+      "segment": "whole",
+      "sha256": "11934dd6b879c5562aef9642a11d86263293fa8e921fcd266d495be845c0ed31"
+    },
+    {
       "path": "crates/rcount-core/Cargo.toml",
       "segment": "whole",
       "sha256": "485a3a7d13eab4581e5a360be5567b4a0ad9d1ed025d83c3f6603eb614719548"
@@ -49,7 +64,12 @@
     {
       "path": "crates/rcount-core/src/lib.rs",
       "segment": "sampler-width-portability",
-      "sha256": "23c3ab0252dd48f7994bf268ce02a7d73711a5e5672d3f3407430bc4193e4c48"
+      "sha256": "78220efb026cc0de4ba75de2d2b9cf7c7e37049cbfadfbd7214b1329eabcba23"
+    },
+    {
+      "path": "crates/rcount-core/src/lib.rs",
+      "segment": "original-test-module",
+      "sha256": "8a3a1fd846b91c63ee4a5877fe96dc5e02bc1dca5daa4e4a586ee0c8aa8c1817"
     },
     {
       "path": "crates/rcount-core/tests/pitfall_policy.rs",

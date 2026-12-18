@@ -24,16 +24,6 @@ for record in records:
         if data.count(corrected) != 1:
             raise SystemExit("Expected exactly one sampler portability correction")
         data = data.replace(corrected, original)
-    if record["path"] == "crates/rcount-core/src/lib.rs":
-        # Reassemble the original declarations before checking its archive hash.
-        contract = (root / "crates/rcount-contract/src/lib.rs").read_bytes()
-        contract = contract.replace(b"\r\n", b"\n")
-        header = b"use serde::{Deserialize, Serialize};\n\n"
-        reexport = b"pub use rcount_contract::*;\n\n"
-        if not contract.startswith(header) or data.count(reexport) != 1:
-            raise SystemExit("Unexpected RCOUNT model extraction")
-        data = data.replace(reexport, contract[len(header):].rstrip() + b"\n\n")
-        data = data.replace(b"use serde::Serialize;", b"use serde::{Deserialize, Serialize};")
     if record["path"] == "crates/rcount-rhist/src/lib.rs":
         data = data.replace(b"use rcount_contract::{LineageKind", b"use rcount_core::{LineageKind")
     if hashlib.sha256(data).hexdigest() != record["sha256"]:
