@@ -24,3 +24,6 @@ rctx-core.workspace = true
 rplan-core.workspace = true
 rplan-io.workspace = true
 tempfile.workspace = true
+
+[package.metadata.bick]
+role = "binary"
