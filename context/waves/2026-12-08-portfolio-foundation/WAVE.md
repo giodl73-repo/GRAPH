@@ -47,7 +47,7 @@ records the task and failure recovery replay, including the tested revision.
 At base `97f4416e798cb18c4ebaae17ded67daff19baed9`, the root README links
 RLINE, RPLAN, and RCOUNT to their public examples. Loaded **Blocked edge**
 and ran **Inspect graph** in the public RLINE workbench. The native result
-rendered a dashed SouthÃ¢â‚¬â€œWest edge and an isolated node. The screenshot
+rendered a dashed SouthÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“West edge and an isolated node. The screenshot
 records the browser output for that example.
 
 ## CHARTER workbench acceptance pilot
@@ -225,7 +225,6 @@ The checker verified all 811 protected entries. Core and bridge tests
 passed (74 tests), and the browser workbench passed 12 tests. BICK reports
 no disallowed normal dependencies for core or bridge. Other RCOUNT crate
 boundaries remain under review.
-
 
 ## RCOUNT consumes the reviewed GRAPH RLINE and RPLAN revision
 
