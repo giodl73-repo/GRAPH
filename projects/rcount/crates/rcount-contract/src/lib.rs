@@ -520,3 +520,5 @@ pub struct VerificationReport {
     pub passed: Vec<EquationPass>,
     pub failed: Vec<String>,
 }
+
+pub mod hash;

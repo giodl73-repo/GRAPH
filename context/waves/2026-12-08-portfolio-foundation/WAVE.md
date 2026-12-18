@@ -234,3 +234,17 @@ RLINE and RPLAN pins were 7a612a3 and e63b5a8. The lockfile changes only
 the four resolved source identifiers. Verified all 811 foundation
 entries with the new lock and manifest. All 279 locked offline native
 workspace tests passed with Rust 1.95.0.
+
+## RCOUNT canonical hashing contract
+
+On GRAPH base 54a3109, the RCOUNT contract owns canonical JSON hashing,
+record hashes, package content hashes, and their domain prefixes.
+The core functions keep their original signatures and error variant.
+No fixture files or resolved third-party versions changed.
+
+The native foundation verifier pins the reviewed split files, retains
+the sampler portability check, and checks the original test module
+separately. The archived test bytes match the new tree. All 815
+foundation entries and the shared native/browser dependency versions
+verified. Locked offline validation passed 279 native workspace tests
+and 12 browser adapter tests. Hosted release replay remains pending.
