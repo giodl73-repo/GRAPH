@@ -6,7 +6,7 @@ use rcount_contract::{
 };
 use rcount_core::{verify_jurisdiction_total, verify_lineage_conservation, verify_package};
 use rplan_core::{CanonicalOrder, DistrictPlan, PlanUnitIndex, RplanContext, UnitKind};
-use rplan_io::{read_rctx_str, read_rplan_str, RplanDocument, RplanMetadataV02, RplanProvenance};
+use rplan_io::{RplanDocument, RplanMetadataV02, RplanProvenance};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::io::BufRead;
@@ -22,8 +22,6 @@ pub use rcount_contract::district_transcript::{
 pub enum RcountDistrictError {
     #[error("core error: {0}")]
     Core(#[from] RcountCoreError),
-    #[error("io error: {0}")]
-    Io(#[from] rcount_io::RcountIoError),
     #[error("rplan core error: {0}")]
     RplanCore(#[from] rplan_core::RplanCoreError),
     #[error("rplan io error: {0}")]
@@ -105,30 +103,6 @@ pub struct SyntheticMultiElectionTranscript {
     pub cycle_count: usize,
     pub cycle_checks: Vec<SyntheticCycleCheck>,
     pub district_aggregations: Vec<DistrictAggregationTranscript>,
-}
-
-pub fn aggregate_package_dir_with_plan_path(
-    package_dir: &Path,
-    plan_path: &Path,
-    context_path: Option<&Path>,
-    crosswalk_path: Option<&Path>,
-    contest_id: &str,
-    status: CountStatus,
-) -> Result<DistrictAggregationTranscript, RcountDistrictError> {
-    let (_, package) = rcount_io::read_package_dir(package_dir)?;
-    let plan_doc = read_rplan_str(&std::fs::read_to_string(plan_path)?)?;
-    let context = match context_path {
-        Some(path) => Some(read_rctx_str(&std::fs::read_to_string(path)?)?),
-        None => None,
-    };
-    aggregate_package_districts(
-        &package,
-        &plan_doc.plan,
-        context.as_ref(),
-        crosswalk_path,
-        contest_id,
-        status,
-    )
 }
 
 pub fn synthetic_multi_election_harness(

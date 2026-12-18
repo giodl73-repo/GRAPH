@@ -5,12 +5,13 @@ use rcount_audit::{
     AlgorithmReplayStatus, VerificationStatus,
 };
 use rcount_core::CountStatus;
-use rcount_district::aggregate_package_dir_with_plan_path;
+use rcount_district::{aggregate_package_districts, RcountDistrictError};
 use rcount_io::{
     import_nist_cdf_json, import_ri_2024_rep28_ballot_polling_audit, import_statement_csv,
     read_package_dir, ri_2024_rep28_manifest, synthetic_summary_basic_manifest,
     write_nist_cdf_package_dir, write_ri_2024_rep28_package_dir, write_statement_csv_package_dir,
 };
+use rplan_io::{read_rctx_str, read_rplan_str};
 use std::path::PathBuf;
 
 #[derive(Debug, Parser)]
@@ -174,10 +175,22 @@ fn run_replay_audit_algorithms(args: ReplayAuditAlgorithmsArgs) -> Result<i32> {
 
 fn run_aggregate_districts(args: AggregateDistrictsArgs) -> Result<i32> {
     let status = parse_count_status(&args.status)?;
-    let transcript = aggregate_package_dir_with_plan_path(
-        &args.package_dir,
-        &args.plan,
-        args.context.as_deref(),
+    let (_, package) = read_package_dir(&args.package_dir)
+        .map_err(|error| anyhow::anyhow!("io error: {error}"))?;
+    let plan =
+        read_rplan_str(&std::fs::read_to_string(&args.plan).map_err(RcountDistrictError::from)?)
+            .map_err(RcountDistrictError::from)?;
+    let context = match args.context.as_deref() {
+        Some(path) => Some(
+            read_rctx_str(&std::fs::read_to_string(path).map_err(RcountDistrictError::from)?)
+                .map_err(RcountDistrictError::from)?,
+        ),
+        None => None,
+    };
+    let transcript = aggregate_package_districts(
+        &package,
+        &plan.plan,
+        context.as_ref(),
         args.crosswalk.as_deref(),
         &args.contest_id,
         status,

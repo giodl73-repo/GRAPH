@@ -316,3 +316,16 @@ The native foundation verifier matched all 819 protected entries.
 On GRAPH base b53dd68, move the serialized district aggregation transcript, its check and total records, and its version identifier to rcount-contract. The district implementation re-exports the same public names. It consumes ledger records and hashing directly from the contract and still uses core verification and native IO.
 
 The RCOUNT workspace passed 279 native tests. The browser workbench passed a locked wasm32 check, and both the shared lock verification and all 820 foundation hashes passed. Hosted workbench checks are pending.
+
+## RCOUNT district input composition
+
+On GRAPH base 14c3065, the CLI now reads the package, plan and optional
+context before invoking district aggregation. Rust callers of the removed
+path convenience function can load those inputs and call
+`aggregate_package_districts`. The examples retain rcount-io as a development
+dependency. The lockfile and fixture hashes are unchanged.
+
+All 279 Rust tests passed with Rust 1.95.0 and
+`cargo test --locked --offline --manifest-path projects/rcount/Cargo.toml --workspace --all-targets`.
+The foundation verifier matched 820 protected entries. BICK still reports
+audit to core, audit to I/O, and district to core. Hosted checks are pending.

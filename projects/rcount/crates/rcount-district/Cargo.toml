@@ -9,7 +9,6 @@ description = "Optional RCOUNT district aggregation over RPLAN/RCTX assignments"
 [dependencies]
 rcount-contract = { path = "../rcount-contract" }
 rcount-core = { path = "../rcount-core" }
-rcount-io = { path = "../rcount-io" }
 rctx-core.workspace = true
 rplan-core.workspace = true
 rplan-io.workspace = true
@@ -18,6 +17,7 @@ serde_json.workspace = true
 thiserror.workspace = true
 
 [dev-dependencies]
+rcount-io = { path = "../rcount-io" }
 tempfile.workspace = true
 
 [package.metadata.bick]
